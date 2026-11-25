@@ -162,7 +162,8 @@ it('renders the patient dashboard as unavailable with the next scheduled window 
             'time_label' => '8:00 AM - 12:00 PM',
             'starts_at_iso' => CarbonImmutable::parse('2026-09-08 08:00:00')->toIso8601String(),
         ]);
-    $response->assertSee('Consultations Currently Unavailable')
+    $response->assertSee('No Physician is available at this time.')
+        ->assertSee('Next scheduled intake')
         ->assertSee('Tuesday, Sep 8')
         ->assertSee('8:00 AM - 12:00 PM');
 });
@@ -174,7 +175,10 @@ it('renders the patient dashboard as unavailable with no schedule hint when no p
 
     expect($response->viewData('intakeAvailable'))->toBeFalse()
         ->and($response->viewData('nextScheduledWindow'))->toBeNull();
-    $response->assertSee('Please try again later');
+
+    $response->assertSee('Consultations Currently Closed')
+        ->assertSee('No Physician is available at this time.')
+        ->assertDontSee('Next scheduled intake');
 });
 
 it('lists this week\'s recurring hours on the patient dashboard, deduplicated and without physician identity', function () {

@@ -3,7 +3,7 @@
         <div :class="sidebarOpen ? 'px-5' : 'px-2'" class="flex items-center gap-3 border-b border-brand-border bg-brand-green py-4">
             <a :class="sidebarOpen ? 'justify-start' : 'justify-center'" href="{{ Auth::check() && Auth::user()->role === 'nurse' ? route('nurse.dashboard', ['nurse' => Auth::user()]) : route('dashboard') }}" class="flex w-full items-center gap-3">
                 <x-application-logo class="block h-8 w-auto fill-current text-white flex-shrink-0" />
-                <span x-show="sidebarOpen" x-transition:enter="transition ease-in-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in-out duration-300" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" x-cloak class="text-base font-bold tracking-wide text-white whitespace-nowrap">CLSU Telemedicine</span>
+                <span x-show="sidebarOpen" x-transition:enter="transition ease-in-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in-out duration-300" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" x-cloak class="p-4 text-base font-bold tracking-wide text-white whitespace-nowrap">CLSU Telemedicine</span>
             </a>
         </div>
 
@@ -11,8 +11,8 @@
             <div class="space-y-1">
                 <!-- Collapse toggle button at top of nav links -->
                 <button @click="sidebarOpen = !sidebarOpen" class="mb-2 flex w-full items-center justify-center rounded-xl border border-brand-border bg-white p-2 text-slate-700 transition hover:bg-brand-green-soft hover:text-brand-green-deep">
-                    <svg x-show="sidebarOpen" class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 16.811c0 .864-.933 1.406-1.683.977l-7.108-4.061a1.125 1.125 0 0 1 0-1.954l7.108-4.061A1.125 1.125 0 0 1 21 8.689v8.122ZM11.25 16.811c0 .864-.933 1.406-1.683.977l-7.108-4.061a1.125 1.125 0 0 1 0-1.954l7.108-4.061a1.125 1.125 0 0 1 1.683.977v8.122Z"/>
+                    <svg x-show="sidebarOpen" x-cloak class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
                     </svg>
                     <svg x-show="!sidebarOpen" x-cloak class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
@@ -180,7 +180,9 @@
                         // Rejected requests are terminal, so they live in history;
                         // an approved one is still in progress on its details page.
                         if (role === 'patient' && d.rejected) {
+                            @if(auth()->user()?->role === 'patient')
                             url = '{{ route('consultations.history', ['status' => 'rejected']) }}';
+                            @endif
                         } else if (role === 'patient' && d.request_id) {
                             url = '{{ url('consultations') }}' + '/' + d.request_id;
                         }

@@ -1,0 +1,1884 @@
+﻿
+   PASS  Tests\Unit\ExampleTest
+  Γ£ô that true is true                                                                                  0.01s  
+
+   PASS  Tests\Unit\StatusBadgePatientClassesTest
+  Γ£ô it gives pending and assigned their own yellow treatment, not the generic default                  0.02s  
+  Γ£ô it matches the rest of the previously-duplicated patient palette
+  Γ£ô it falls back to the generic slate treatment for any other status
+  Γ£ô it always includes the shared badge shape classes
+
+   PASS  Tests\Unit\StatusBadgePatientMeaningTest
+  Γ£ô it gives every reachable request_status a plain-language sentence for patients                     0.04s  
+  Γ£ô it returns null for a status with no known meaning rather than inventing one
+
+   PASS  Tests\Feature\AdminDashboardNeedsAttentionTest
+  Γ£ô it surfaces a pending staff invitation on the admin dashboard                                      0.76s  
+  Γ£ô it surfaces an expired staff invitation on the admin dashboard                                     0.05s  
+  Γ£ô it shows an all-clear state when no staff invitation needs attention                               0.05s  
+
+   FAIL  Tests\Feature\AdminUserSeederTest
+  Γ£ô it creates the admin from ADMIN_EMAIL/ADMIN_PASSWORD with a working hashed password                0.03s  
+  Γ£ô it lets User::booted() verify the admin email, without the seeder setting it itself                0.03s  
+  Γ£ô it defaults first/last name to Admin/User when not supplied                                        0.02s  
+  Γ£ô it does not create a duplicate admin when run twice                                                0.03s  
+  Γ£ô it does not overwrite an existing admin password on a second run                                   0.03s  
+  Γ£ô it does not change an existing user role or account status on a second run                         0.02s  
+  Γ¿» it is a no-op when ADMIN_EMAIL is missing                                                          0.04s  
+  Γ£ô it is a no-op when ADMIN_EMAIL is not a valid email address                                        0.02s  
+  Γ¿» it is a no-op when ADMIN_PASSWORD is missing                                                       0.03s  
+
+   PASS  Tests\Feature\Admin\ChisAuditLogTest
+  Γ£ô it is append-only: updates and deletes throw and change nothing                                    0.17s  
+  Γ£ô it records only whitelisted context keys                                                           0.03s  
+  Γ£ô it audits a chis:health --patient lookup, and not a plain health check                             1.97s  
+  Γ£ô it audits a failed chis:health --patient lookup                                                    0.76s  
+  Γ£ô it shows admins the audit rows in plain language                                                   0.09s  
+  Γ£ô it filters by action, outcome, CLSU ID and consultation with dataset "none"                        0.05s  
+  Γ£ô it filters by action, outcome, CLSU ID and consultation with dataset "action"                      0.05s  
+  Γ£ô it filters by action, outcome, CLSU ID and consultation with dataset "outcome"                     0.05s  
+  Γ£ô it filters by action, outcome, CLSU ID and consultation with dataset "clsu_id exact"               0.04s  
+  Γ£ô it filters by action, outcome, CLSU ID and consultation with dataset "clsu_id partial does not maΓÇª 0.04s  
+  Γ£ô it filters by action, outcome, CLSU ID and consultation with dataset "session"                     0.04s  
+  Γ£ô it filters by action, outcome, CLSU ID and consultation with dataset "invalid values ignored"      0.04s  
+  Γ£ô it filters by action, outcome, CLSU ID and consultation with dataset "array values ignored"        0.04s  
+  Γ£ô it forbids non-admins and redirects guests                                                         0.18s  
+  Γ£ô it links each CHIS sync row to its audit history                                                   0.22s  
+  Γ£ô it labels a patient's profile view apart from their consultation view                              0.09s  
+
+   PASS  Tests\Feature\Admin\ChisSyncPageTest
+  Γ£ô it shows admins the sync rows, counts and plain-language errors, but no clinical data              0.14s  
+  Γ£ô it filters by status                                                                               0.09s  
+  Γ£ô it omits sessions that are not part of CHIS sync                                                   0.09s  
+  Γ£ô it shows CHIS as not reachable when health fails, and caches the result                            0.12s  
+  Γ£ô it forbids non-admins and redirects guests                                                         0.07s  
+  Γ£ô it retries a failed or pending sync: back to pending, error cleared, job dispatched with ('failedΓÇª 0.61s  
+  Γ£ô it retries a failed or pending sync: back to pending, error cleared, job dispatched with ('pendinΓÇª 0.05s  
+  Γ£ô it never retries a synced or skipped session with ('synced', null)                                 0.05s  
+  Γ£ô it never retries a synced or skipped session with ('skipped', 'no_consent')                        0.05s  
+  Γ£ô it forbids retry for non-admins with ('nurse')                                                     0.05s  
+  Γ£ô it forbids retry for non-admins with ('physician')                                                 0.05s  
+  Γ£ô it forbids retry for non-admins with ('patient')                                                   0.06s  
+  Γ£ô it describes known error codes and leaves unknown ones raw with (null, null)                       0.04s  
+  Γ£ô it describes known error codes and leaves unknown ones raw with ('no_consent', 'Skipped under theΓÇª 0.06s  
+  Γ£ô it describes known error codes and leaves unknown ones raw with ('no_clsu_id', 'Patient has no CLΓÇª 0.04s  
+  Γ£ô it describes known error codes and leaves unknown ones raw with ('connection_failed', 'CHIS couldΓÇª 0.04s  
+  Γ£ô it describes known error codes and leaves unknown ones raw with ('http_409:ENCOUNTER_CONFLICT', 'ΓÇª 0.04s  
+  Γ£ô it describes known error codes and leaves unknown ones raw with ('http_422:VALIDATION_FAILED', 'CΓÇª 0.04s  
+  Γ£ô it describes known error codes and leaves unknown ones raw with ('invalid_payload:no_valid_symptoΓÇª 0.04s  
+  Γ£ô it describes known error codes and leaves unknown ones raw with ('http_503', 'CHIS temporarily unΓÇª 0.04s  
+  Γ£ô it describes known error codes and leaves unknown ones raw with ('http_500:SERVER_ERROR', 'CHIS tΓÇª 0.04s  
+  Γ£ô it describes known error codes and leaves unknown ones raw with ('http_429', 'CHIS temporarily unΓÇª 0.04s  
+  Γ£ô it describes known error codes and leaves unknown ones raw with ('http_418:TEAPOT', null)          0.04s  
+  Γ£ô it says so, instead of claiming a retry, when an attempt is already waiting                        0.05s  
+
+   PASS  Tests\Feature\Admin\StaffAccountCreationTest
+  Γ£ô an admin can create a nurse or physician by invitation with ('nurse')                              0.70s  
+  Γ£ô an admin can create a nurse or physician by invitation with ('physician')                          0.09s  
+  Γ£ô the profile fields the admin entered are stored                                                    0.08s  
+  Γ£ô no password is required and none is ever chosen by the admin                                       0.08s  
+  Γ£ô a submitted password is ignored rather than used for staff                                         0.08s  
+  Γ£ô an invitation is generated for the new staff account                                               0.08s  
+  Γ£ô the generated invitation expires after exactly seven days                                          0.16s  
+  Γ£ô the invitation created here works with the activation flow end to end                              0.36s  
+  Γ£ô an admin cannot create staff that are already active                                               0.18s  
+  Γ£ô a duplicate email is rejected and no invitation is left behind                                     0.06s  
+  Γ£ô a non-admin cannot create staff with ('patient')                                                   0.06s  
+  Γ£ô a non-admin cannot create staff with ('nurse')                                                     0.06s  
+  Γ£ô a non-admin cannot create staff with ('physician')                                                 0.05s  
+  Γ£ô an invalid role cannot reach the invitation path                                                   0.12s  
+  Γ£ô the user is rolled back if the invitation cannot be written                                        0.21s  
+  Γ£ô patient creation still requires a password and still works                                         0.07s  
+  Γ£ô patient creation without a password is still rejected                                              0.05s  
+  Γ£ô admin creation still works and stays verified and active                                           0.05s  
+  Γ£ô user editing still works                                                                           0.05s  
+  Γ£ô an admin cannot set an active account to inactive                                                  0.05s  
+  Γ£ô editing an invited nurse does not silently verify them                                             0.08s  
+  Γ£ô the user listing still renders                                                                     0.12s  
+  Γ£ô the create form no longer asks for a password                                                      0.07s  
+
+   PASS  Tests\Feature\Admin\StaffAccountInvitationEmailTest
+  Γ£ô the staff invitation notification is not queueable                                                 0.13s  
+  Γ£ô creating a nurse sends a staff invitation notification                                             0.13s  
+  Γ£ô creating a physician sends a staff invitation notification                                         0.05s  
+  Γ£ô creating a patient does not send a staff invitation notification                                   0.05s  
+  Γ£ô creating an admin does not send a staff invitation notification                                    0.05s  
+  Γ£ô the notification is addressed to the correct recipient and states their role                       0.05s  
+  Γ£ô the notification contains an activation url with the correct token and email                       0.06s  
+  Γ£ô the email does not expose a temporary password                                                     0.05s  
+  Γ£ô the email states the seven day expiration                                                          0.06s  
+  Γ£ô no notification is sent if the staff creation transaction fails                                    0.05s  
+  Γ£ô the plaintext invitation token is not stored anywhere in the database                              0.08s  
+  Γ£ô the emailed invitation link activates the account through the existing flow                        0.07s  
+  Γ£ô the existing password reset email flow is unaffected                                               0.28s  
+
+   PASS  Tests\Feature\Admin\StaffInvitationCleanupTest
+  Γ£ô the scheduled command removes expired invitations                                                  0.10s  
+  Γ£ô a still-valid invitation survives the cleanup and continues to work                                0.07s  
+  Γ£ô the cleanup separates expired from valid in a single sweep                                         0.06s  
+  Γ£ô the cleanup never touches password reset tokens                                                    0.05s  
+  Γ£ô cleanup does not interfere with a resend issued after the sweep                                    0.09s  
+  Γ£ô the cleanup command is registered on the scheduler                                                 0.04s  
+
+   PASS  Tests\Feature\Admin\StaffInvitationMailFailureTest
+  Γ£ô a mail transport failure does not produce a 500 and warns the admin                                0.15s  
+  Γ£ô the account and its invitation survive a mail transport failure                                    0.06s  
+  Γ£ô the mail failure warning leaks no token, password or transport detail                              0.06s  
+  Γ£ô the failure is logged without the exception message or the token                                   0.06s  
+  Γ£ô a successful send still reports success and is unchanged                                           0.06s  
+  Γ£ô patient creation is unaffected by the mail failure handling                                        0.05s  
+
+   PASS  Tests\Feature\Admin\StaffInvitationResendTest
+  Γ£ô an admin can resend for an inactive nurse or physician holding a valid invitation with ('nurse')   0.07s  
+  Γ£ô an admin can resend for an inactive nurse or physician holding a valid invitation with ('physiciaΓÇª 0.05s  
+  Γ£ô an admin can resend once the invitation has expired                                                0.06s  
+  Γ£ô an admin can send when no invitation exists at all                                                 0.07s  
+  Γ£ô the previous invitation dies the moment a new one is issued                                        0.07s  
+  Γ£ô the new invitation activates the account and the old one cannot                                    0.28s  
+  Γ£ô two resends a minute apart leave only the newest invitation valid                                  0.06s  
+  Γ£ô resend is refused for accounts that are not awaiting activation with dataset "active staff"        0.06s  
+  Γ£ô resend is refused for accounts that are not awaiting activation with dataset "suspended staff"     0.06s  
+  Γ£ô resend is refused for accounts that are not awaiting activation with dataset "patient"             0.06s  
+  Γ£ô resend is refused for accounts that are not awaiting activation with dataset "admin"               0.05s  
+  Γ£ô resend for a nonexistent user is a 404                                                             0.16s  
+  Γ£ô a guest cannot reach the resend endpoint                                                           0.06s  
+  Γ£ô non-admin roles cannot resend with ('patient')                                                     0.06s  
+  Γ£ô non-admin roles cannot resend with ('nurse')                                                       0.06s  
+  Γ£ô non-admin roles cannot resend with ('physician')                                                   0.06s  
+  Γ£ô a submitted role or status cannot influence authorization or eligibility                           0.06s  
+  Γ£ô a submitted user id or email cannot retarget the invitation                                        0.07s  
+  Γ£ô a successful resend sends exactly one notification carrying the new token                          0.06s  
+  Γ£ô the resent token is stored only as a hash and never leaks                                          0.06s  
+  Γ£ô a mail failure redirects with a warning and leaves the new invitation valid                        0.06s  
+  Γ£ô a mail failure on resend logs only safe diagnostics                                                0.06s  
+  Γ£ô a token creation failure sends nothing and leaves no partial state                                 0.07s  
+  Γ£ô an immediate second resend is refused instead of issuing a second invitation                       0.07s  
+  Γ£ô serialized resends never leave two valid invitations                                               0.10s  
+  Γ£ô the resend endpoint is rate limited                                                                0.45s  
+  Γ£ô a resent invitation token is still rejected by the password reset flow                             0.27s  
+  Γ£ô the listing shows invitation state and offers resend only where it applies                         0.09s  
+  Γ£ô the listing marks an expired invitation as expired                                                 0.09s  
+
+   PASS  Tests\Feature\Admin\StaffInvitationRevocationTest
+  Γ£ô an invitation cannot be redeemed against a different account after an email change                 0.34s  
+  Γ£ô the original invitee cannot use their own link after their email is changed                        0.48s  
+  Γ£ô editing unrelated fields leaves the invitation intact                                              0.06s  
+  Γ£ô the invitation still activates the account after an unrelated edit                                 0.07s  
+  Γ£ô resubmitting the same email does not revoke the invitation                                         0.05s  
+  Γ£ô a user with no invitation is unaffected by an email change                                         0.05s  
+  Γ£ô a failed update leaves the invitation in place                                                     0.06s  
+  Γ£ô the invitation deletion rolls back if the user update fails                                        0.06s  
+  Γ£ô an admin cannot flip a pending staff account to active                                             0.05s  
+  Γ£ô the block applies even once the invitation has expired                                             0.06s  
+  Γ£ô an activated staff account can still be deactivated and reactivated                                0.08s  
+  Γ£ô patients and admins are unaffected by the activation guard                                         0.07s  
+  Γ£ô creating a staff account after an email change still issues a fresh invitation                     0.07s  
+
+   PASS  Tests\Feature\Admin\UserManagementAuthorizationTest
+  Γ£ô non-admins cannot list users                                                                       0.07s  
+  Γ£ô non-admins cannot view the create-user form                                                        0.05s  
+  Γ£ô non-admins cannot create a user                                                                    0.06s  
+  Γ£ô non-admins cannot view the edit-user form                                                          0.05s  
+  Γ£ô a patient cannot escalate their own role to admin via update                                       0.05s  
+  Γ£ô admins can still list, create, and edit users                                                      0.16s  
+
+   PASS  Tests\Feature\Analytics\AdminInFlightMetricTest
+  Γ£ô it counts all four in-flight statuses, not just pending and active                                 0.08s  
+  Γ£ô it exposes an in-flight breakdown that sums to the total                                           0.06s  
+  Γ£ô it does not change total_in_flight when the date range changes, since it is operational not histoΓÇª 0.07s  
+  Γ£ô it leaves total_pending and total_active intact alongside the new metric                           0.06s  
+  Γ£ô it never classifies the dead assigned status as in flight                                          0.06s  
+  Γ£ô it renders total_in_flight on the admin dashboard with no arithmetic in Blade                      0.11s  
+
+   PASS  Tests\Feature\Analytics\ChartPayloadEscapingTest
+  Γ£ô it round-trips a symptom name containing an apostrophe through the rendered attribute unchanged    0.06s  
+  Γ£ô it round-trips a symptom name containing a double quote through the rendered attribute unchanged   0.04s  
+  Γ£ô it neutralizes an attribute-injection attempt in a symptom name without executing or truncating iΓÇª 0.05s  
+  Γ£ô it round-trips angle brackets in a symptom name without breaking canvas markup                     0.04s  
+  Γ£ô it round-trips an ampersand in a symptom name unchanged                                            0.04s  
+  Γ£ô it round-trips multiple dangerous labels together with correct positional order                    0.04s  
+  Γ£ô it still round-trips the datasets alongside the labels ΓÇö the fix must not drop the second array kΓÇª 0.04s  
+
+   PASS  Tests\Feature\Analytics\ConsultationAnalyticsScopesTest
+  Γ£ô it treats a request as completed when request_status is completed                                  0.05s  
+  Γ£ô it treats a request as completed when only the session status is completed                         0.04s  
+  Γ£ô it treats a request as completed exactly once when both sides agree                                0.04s  
+  Γ£ô it does not treat an in-flight request with no completed session as completed                      0.04s  
+  Γ£ô it includes completed, rejected, and cancelled requests in concluded                               0.04s  
+  Γ£ô it excludes pending, reviewed, scheduled, and active requests from concluded                       0.06s  
+  Γ£ô it counts a session-completed request as concluded even if request_status lags                     0.04s  
+  Γ£ô it includes pending, reviewed, scheduled, and active requests in in-flight                         0.04s  
+  Γ£ô it excludes concluded requests from in-flight                                                      0.04s  
+  Γ£ô it treats an explicit initial type as initial                                                      0.04s  
+  Γ£ô it excludes follow_up type from initial                                                            0.04s  
+  Γ£ô it the type column rejects NULL at the database level, in this environment as in production        0.04s  
+  Γ£ô it forNurse scopes to only the given nurse, excluding other nurses                                 0.04s  
+  Γ£ô it forNurse includes a follow-up that inherited assigned_nurse_id from its parent                  0.05s  
+  Γ£ô it forPhysician scopes to only the given physician, excluding another physician who rejected a reΓÇª 0.05s  
+  Γ£ô it submittedBetween includes requests inside the range, at both boundaries                         0.04s  
+  Γ£ô it submittedBetween excludes requests outside the range                                            0.05s  
+  Γ£ô it unclaimed pending combines pending status with no assigned nurse                                0.04s  
+  Γ£ô it scopeActive matches only request_status active                                                  0.04s  
+  Γ£ô it scopeHighPriority matches only High, not Normal                                                 0.04s  
+  Γ£ô it does not classify the dead assigned status as in-flight or concluded                            0.04s  
+  Γ£ô it excludes the dead assigned status from the meaningful status list                               0.04s  
+
+   PASS  Tests\Feature\Analytics\DashboardAnalyticsServiceTest
+  Γ£ô it counts the shared unclaimed queue independent of who is asking                                  0.09s  
+  Γ£ô it does not change the unclaimed queue count when the date range changes                           0.06s  
+  Γ£ô it scopes my_open_cases to the assigned nurse only, excluding another nurse's cases                0.05s  
+  Γ£ô it counts my_completed only within the selected period and only for this nurse                     0.05s  
+  Γ£ô it scopes active_now to the assigned physician only                                                0.06s  
+  Γ£ô it excludes another physician's consultations from period metrics                                  0.06s  
+  Γ£ô it computes the physician completion rate as completed over concluded, excluding in-flight         0.06s  
+  Γ£ô it returns a null completion rate rather than dividing by zero when nothing has concluded          0.05s  
+  Γ£ô it aggregates admin totals across every nurse and physician, not just one                          0.05s  
+  Γ£ô it computes the admin completion rate with the same completed-over-concluded rule                  0.05s  
+  Γ£ô it reports operational total_pending and total_active without being affected by the date range     0.05s  
+  Γ£ô it never includes the dead assigned status as a category in the status distribution chart          0.05s  
+  Γ£ô it zero-fills a day with no submissions in the volume-over-time chart rather than omitting it      0.07s  
+  Γ£ô it splits initial vs follow-up using the initial scope, which treats type correctly                0.05s  
+  Γ£ô it excludes follow-up requests from admin symptom analytics to avoid double-counting inherited syΓÇª 0.05s  
+
+   PASS  Tests\Feature\Analytics\DashboardControllerWiringTest
+  Γ£ô it passes admin analytics data to the admin dashboard view                                         0.11s  
+  Γ£ô it respects the range query string on the admin dashboard                                          0.09s  
+  Γ£ô it falls back gracefully instead of erroring on an invalid range value                             0.09s  
+  Γ£ô it passes nurse analytics scoped to the authenticated nurse                                        0.09s  
+  Γ£ô it passes physician analytics scoped to the authenticated physician                                0.10s  
+  Γ£ô it still refuses a nurse viewing another nurse's dashboard                                         0.05s  
+
+   PASS  Tests\Feature\Analytics\DashboardViewRenderingTest
+  Γ£ô it renders the admin dashboard with accessible chart canvases and no assigned status leakage       0.11s  
+  Γ£ô it shows a separate chart of custom symptom terms, not merged into the standardized chart          0.10s  
+  Γ£ô it renders the nurse dashboard with the shared queue visually and structurally distinct from persΓÇª 0.10s  
+  Γ£ô it renders the physician dashboard scoped to the authenticated physician only                      0.12s  
+  Γ£ô it never crashes when a request has malformed symptoms_desc                                        0.10s  
+
+   PASS  Tests\Feature\Analytics\DateRangeTest
+  Γ£ô it resolves today to the current calendar day only                                                 0.05s  
+  Γ£ô it resolves last_30_days to a 30-day inclusive window ending today                                 0.04s  
+  Γ£ô it resolves this_month to the first of the month through today                                     0.03s  
+  Γ£ô it falls back to the given default when the preset is unrecognized                                 0.04s  
+  Γ£ô it accepts a valid custom range                                                                    0.04s  
+  Γ£ô it falls back to the default when a custom range has start after end                               0.04s  
+  Γ£ô it falls back to the default when a custom range is missing a bound                                0.04s  
+  Γ£ô it falls back to the default when a custom date string cannot be parsed                            0.11s  
+  Γ£ô it clamps a custom range wider than the maximum span instead of erroring                           0.13s  
+  Γ£ô it produces a stable cache key that changes when the range changes                                 0.04s  
+
+   PASS  Tests\Feature\Analytics\SymptomAnalyticsTest
+  Γ£ô it counts a standardized symptom once per request                                                  0.06s  
+  Γ£ô it counts the same standardized symptom across multiple requests                                   0.04s  
+  Γ£ô it counts the same symptom listed twice in one request only once                                   0.04s  
+  Γ£ô it classifies an entry without a custom key as standardized                                        0.04s  
+  Γ£ô it classifies an entry with custom true as custom, not standardized                                0.04s  
+  Γ£ô it computes the custom percentage against valid requests, not raw entries                          0.05s  
+  Γ£ô it gates individual custom terms below three reports into a suppressed count, per the k=3 privacyΓÇª 0.04s  
+  Γ£ô it surfaces a custom term once it reaches three or more distinct-request reports                   0.04s  
+  Γ£ô it builds the severity distribution across 1 through 4                                             0.04s  
+  Γ£ô it marks bucket 3 as the pre-selected default rather than a deliberate severe rating               0.04s  
+  Γ£ô it never computes an average or mean severity                                                      0.06s  
+  Γ£ô it skips a request with a null symptoms_desc without crashing                                      0.04s  
+  Γ£ô it skips a request whose symptoms_desc is not an array without crashing                            0.04s  
+  Γ£ô it skips an empty symptoms_desc array without counting it as valid                                 0.04s  
+  Γ£ô it skips a non-array entry inside an otherwise valid request                                       0.04s  
+  Γ£ô it skips an entry with a missing name but keeps the rest of the request valid                      0.04s  
+  Γ£ô it skips an entry with a non-string name                                                           0.04s  
+  Γ£ô it counts a symptom missing severity toward frequency but not toward the severity distribution     0.05s  
+  Γ£ô it excludes an out-of-range severity from the distribution but keeps the symptom in frequency      0.04s  
+  Γ£ô it never throws when every row is malformed                                                        0.05s  
+
+   PASS  Tests\Feature\Analytics\SymptomVocabularyTest
+  Γ£ô it keeps a known standardized symptom name in the standardized bucket                              0.06s  
+  Γ£ô it recognizes every name in the actual intake form vocabulary as standardized                      0.03s  
+  Γ£ô it treats an unrecognized symptom name as custom even when the client claims custom is false       0.03s  
+  Γ£ô it treats an unrecognized symptom name as custom even when the custom key is entirely absent       0.04s  
+  Γ£ô it still treats a known standardized name as standardized even if the client falsely flags it cusΓÇª 0.03s  
+  Γ£ô it suppresses an unrecognized symptom name reported only once                                      0.02s  
+  Γ£ô it suppresses an unrecognized symptom name reported exactly twice                                  0.03s  
+  Γ£ô it surfaces an unrecognized symptom name once it reaches three reports                             0.02s  
+  Γ£ô it never leaks a suppressed term into the standardized bucket as a workaround                      0.02s  
+  Γ£ô it never exposes a suppressed term anywhere in the returned structure                              0.03s  
+  Γ£ô it still deduplicates a known standardized symptom repeated within one request                     0.03s  
+  Γ£ô it does not break malformed-data protections under the new classification rule                     0.02s  
+
+   PASS  Tests\Feature\Api\EncounterApiTest
+  Γ£ô it answers 401 JSON without a valid token                                                          0.15s  
+  Γ£ô it gives a signed-in web admin no access without a token                                           0.03s  
+  Γ£ô it rejects a revoked token                                                                         0.18s  
+  Γ£ô it rejects an expired token                                                                        0.03s  
+  Γ£ô it answers 403 FORBIDDEN when the owner is not an active admin, or the ability is missing with daΓÇª 0.03s  
+  Γ£ô it answers 403 FORBIDDEN when the owner is not an active admin, or the ability is missing with daΓÇª 0.03s  
+  Γ£ô it answers 403 FORBIDDEN when the owner is not an active admin, or the ability is missing with daΓÇª 0.03s  
+  Γ£ô it keeps web error pages as HTML                                                                   0.09s  
+  Γ£ô it rate limits with a JSON 429                                                                     0.27s  
+  Γ£ô it lists sync status with no names, CLSU IDs or clinical text                                      0.06s  
+  Γ£ô it filters by status and omits sessions with no sync status                                        0.08s  
+  Γ£ô it gets one session, and 404s one with no sync status                                              0.06s  
+  Γ£ô it syncs synchronously: 201 first, then 200 with the same reference                                0.14s  
+  Γ£ô it returns 200 with pending and an error text when CHIS is unavailable                             0.11s  
+  Γ£ô it records a CHIS rejection as failed with its text                                                0.07s  
+  Γ£ô it refuses a skipped session with 409 NOT_ELIGIBLE and no CHIS call                                0.06s  
+  Γ£ô it refuses with 409 SYNC_IN_PROGRESS while a queued attempt holds the lock                         0.06s  
+  Γ£ô it needs the sync ability and a 404-free session                                                   0.06s  
+  Γ£ô it ignores another session's audit row when reporting chis_http_status                             0.07s  
+  Γ£ô it attributes an API sync to the token owner with source api, and queued syncs to the job          0.08s  
+
+   PASS  Tests\Feature\AttachmentPrivateStorageTest
+  Γ£ô it lets the owning patient download a private fallback attachment                                  1.15s  
+  Γ£ô it lets the assigned physician download a private fallback attachment                              0.08s  
+  Γ£ô it refuses a private fallback attachment to an unrelated authenticated user                        0.16s  
+  Γ£ô it refuses a private fallback attachment to a guest                                                0.07s  
+  Γ£ô it stores a fallback attachment on the private disk and never under storage/app/public             2.35s  
+  Γ£ô it leaves cloudinary attachment behaviour unchanged                                                0.04s  
+  Γ£ô it stores a prescription fallback on the private disk, not the public one                          0.06s  
+  Γ£ô it serves a private prescription to a participant and refuses everyone else                        0.05s  
+  Γ£ô it refuses a private prescription to a guest                                                       0.04s  
+  Γ£ô it keeps the private disk outside the public web root and unserveable by the framework             0.03s  
+  Γ£ô it migrates a public attachment to the private disk, preserving bytes and path                     0.06s  
+  Γ£ô it is safe to run again and leaves cloudinary rows untouched                                       0.05s  
+  Γ£ô it reports a missing source file instead of silently passing over it                               0.20s  
+  Γ£ô it does not touch anything during a dry run                                                        0.04s  
+
+   PASS  Tests\Feature\Auth\AuthenticationTest
+  Γ£ô login screen can be rendered                                                                       0.05s  
+  Γ£ô users can authenticate using the login screen                                                      0.03s  
+  Γ£ô users can not authenticate with invalid password                                                   0.27s  
+  Γ£ô inactive users can not authenticate                                                                0.03s  
+  Γ£ô users can logout                                                                                   0.03s  
+
+   PASS  Tests\Feature\Auth\EmailVerificationTest
+  Γ£ô email verification screen can be rendered                                                          0.05s  
+  Γ£ô email can be verified                                                                              0.27s  
+  Γ£ô email is not verified with invalid hash                                                            0.04s  
+  Γ£ô admins are verified immediately when created                                                       0.03s  
+  Γ£ô nurses and physicians are not verified when created with ('nurse')                                 0.03s  
+  Γ£ô nurses and physicians are not verified when created with ('physician')                             0.03s  
+  Γ£ô clearing a staff email verification is not silently undone on save                                 0.03s  
+
+   PASS  Tests\Feature\Auth\PasswordConfirmationTest
+  Γ£ô confirm password screen can be rendered                                                            0.05s  
+  Γ£ô password can be confirmed                                                                          0.03s  
+  Γ£ô password is not confirmed with invalid password                                                    0.24s  
+
+   PASS  Tests\Feature\Auth\PasswordResetTest
+  Γ£ô reset password link screen can be rendered                                                         0.05s  
+  Γ£ô reset password link can be requested                                                               0.23s  
+  Γ£ô reset password screen can be rendered                                                              0.26s  
+  Γ£ô password can be reset with valid token                                                             0.27s  
+
+   PASS  Tests\Feature\Auth\PasswordUpdateTest
+  Γ£ô password can be updated                                                                            0.04s  
+  Γ£ô correct password must be provided to update password                                               0.03s  
+
+   PASS  Tests\Feature\Auth\RegistrationTest
+  Γ£ô registration screen can be rendered                                                                0.06s  
+  Γ£ô new users can register                                                                             0.23s  
+  Γ£ô registration requires a clsu id                                                                    0.03s  
+
+   PASS  Tests\Feature\Auth\StaffAccountActivationTest
+  Γ£ô an inactive nurse or physician can activate their account with ('nurse')                           0.04s  
+  Γ£ô an inactive nurse or physician can activate their account with ('physician')                       0.04s  
+  Γ£ô the submitted password is hashed and usable for login                                              0.05s  
+  Γ£ô the invitation is consumed and cannot be replayed                                                  0.05s  
+  Γ£ô an invalid token is rejected                                                                       0.24s  
+  Γ£ô an expired token is rejected after seven days                                                      0.25s  
+  Γ£ô a revoked invitation is rejected                                                                   0.25s  
+  Γ£ô an already active account cannot be activated again                                                0.24s  
+  Γ£ô a suspended account cannot be resurrected by an invitation                                         0.25s  
+  Γ£ô a deleted user cannot be activated                                                                 0.25s  
+  Γ£ô a weak password is rejected                                                                        0.04s  
+  Γ£ô a mismatched password confirmation is rejected                                                     0.04s  
+  Γ£ô a rejected activation leaves the account completely untouched                                      0.24s  
+  Γ£ô a failure after the account is written rolls the whole activation back                             0.25s  
+  Γ£ô activation cannot change the role of the user                                                      0.04s  
+  Γ£ô a patient cannot be activated through the staff invitation flow                                    0.24s  
+  Γ£ô the activation endpoint is rate limited                                                            1.31s  
+  Γ£ô the activation page shows the name, email and role of the invitee                                  0.05s  
+  Γ£ô the activation page rejects a bad token instead of revealing the account                           0.04s  
+  Γ£ô the existing password reset flow still works and is not interchangeable                            0.04s  
+
+   PASS  Tests\Feature\Auth\StaffInvitationHardeningTest
+  Γ£ô the activation GET endpoint is rate limited                                                        0.11s  
+  Γ£ô the activation GET limiter also covers invalid tokens                                              0.05s  
+  Γ£ô a wrong password gives the same error whether or not the account is active                         0.46s  
+  Γ£ô an unknown address and a pending staff address are indistinguishable                               0.44s  
+  Γ£ô probing a pending account now consumes the rate limiter                                            0.08s  
+  Γ£ô an inactive account is still refused and left signed out                                           0.04s  
+  Γ£ô the owner of an inactive account is still told why they cannot sign in                             0.04s  
+  Γ£ô an active account can still log in normally                                                        0.03s  
+  Γ£ô a rejected activation does not flash the invitation token as old input                             0.04s  
+  Γ£ô a rejected password reset does not flash the reset token either                                    0.04s  
+
+   PASS  Tests\Feature\Auth\StaffInvitationTokenTest
+  Γ£ô the staff invitation broker is configured for exactly seven days                                   0.04s  
+  Γ£ô the existing password reset broker is untouched                                                    0.02s  
+  Γ£ô createToken stores a hashed token, never the plaintext                                             0.03s  
+  Γ£ô a token is looked up by email and validates only against its own user                              0.03s  
+  Γ£ô a token is still valid one minute before seven days                                                0.03s  
+  Γ£ô a token has expired one minute after seven days                                                    0.04s  
+  Γ£ô reset consumes the token so it cannot be replayed                                                  0.03s  
+  Γ£ô calling createToken again replaces the previous token                                              0.03s  
+  Γ£ô deleteToken revokes an outstanding invitation                                                      0.03s  
+  Γ£ô the two brokers use separate tables and do not accept each others tokens                           0.04s  
+  Γ£ô the token table carries no user_id, so the custom primary key is irrelevant                        0.03s  
+
+   PASS  Tests\Feature\ButtonComponentsTest
+  Γ£ô it renders as a button by default, with the given type                                             0.07s  
+  Γ£ô it renders as a link when href is given, with no type attribute                                    0.03s  
+  Γ£ô it passes an Alpine @click handler through untouched                                               0.03s  
+  Γ£ô it passes an Alpine x-bind:disabled binding through untouched, not as a Blade PHP expression       0.03s  
+  Γ£ô it lets a caller extend the class list without losing the base styling                             0.03s  
+  Γ£ô it drops the forced 44px touch target for a compact size, for a dense desktop table row            0.03s  
+  Γ£ô it gives every variant a visible focus-visible ring and a real touch target                        0.04s  
+
+   PASS  Tests\Feature\ChisClientTest
+  Γ£ô it returns the patient data on 200                                                                 0.03s  
+  Γ£ô it returns null on 404 PATIENT_NOT_FOUND                                                           0.03s  
+  Γ£ô it classifies findPatient failures as transient or permanent with dataset "404 other code"         0.03s  
+  Γ£ô it classifies findPatient failures as transient or permanent with (401, 'UNAUTHENTICATED', 'App\EΓÇª 0.03s  
+  Γ£ô it classifies findPatient failures as transient or permanent with (409, 'ENCOUNTER_CONFLICT', 'ApΓÇª 0.03s  
+  Γ£ô it classifies findPatient failures as transient or permanent with (422, 'VALIDATION_FAILED', 'AppΓÇª 0.03s  
+  Γ£ô it classifies findPatient failures as transient or permanent with (429, 'RATE_LIMITED', 'App\ExceΓÇª 0.03s  
+  Γ£ô it classifies findPatient failures as transient or permanent with (500, 'SERVER_ERROR', 'App\ExceΓÇª 0.02s  
+  Γ£ô it classifies findPatient failures as transient or permanent with (503, 'UNAVAILABLE', 'App\ExcepΓÇª 0.03s  
+  Γ£ô it URL-encodes the clsu_id and sends the bearer token and Accept header with ('1996-0042', '1996-ΓÇª 0.02s  
+  Γ£ô it URL-encodes the clsu_id and sends the bearer token and Accept header with ('23 0001', '23%2000ΓÇª 0.02s  
+  Γ£ô it URL-encodes the clsu_id and sends the bearer token and Accept header with ('23/0001', '23%2F00ΓÇª 0.02s  
+  Γ£ô it returns the status and receipt on 201 and 200 with (201)                                        0.02s  
+  Γ£ô it returns the status and receipt on 201 and 200 with (200)                                        0.02s  
+  Γ£ô it classifies pushEncounter failures as transient or permanent, carrying status and code with (40ΓÇª 0.03s  
+  Γ£ô it classifies pushEncounter failures as transient or permanent, carrying status and code with (40ΓÇª 0.03s  
+  Γ£ô it classifies pushEncounter failures as transient or permanent, carrying status and code with (40ΓÇª 0.02s  
+  Γ£ô it classifies pushEncounter failures as transient or permanent, carrying status and code with (40ΓÇª 0.03s  
+  Γ£ô it classifies pushEncounter failures as transient or permanent, carrying status and code with (41ΓÇª 0.02s  
+  Γ£ô it classifies pushEncounter failures as transient or permanent, carrying status and code with (42ΓÇª 0.02s  
+  Γ£ô it classifies pushEncounter failures as transient or permanent, carrying status and code with (42ΓÇª 0.03s  
+  Γ£ô it classifies pushEncounter failures as transient or permanent, carrying status and code with (50ΓÇª 0.03s  
+  Γ£ô it classifies pushEncounter failures as transient or permanent, carrying status and code with (50ΓÇª 0.03s  
+  Γ£ô it treats a connection error or timeout as transient, without leaking the URL with dataset "findPΓÇª 0.12s  
+  Γ£ô it treats a connection error or timeout as transient, without leaking the URL with dataset "findPΓÇª 0.03s  
+  Γ£ô it treats a connection error or timeout as transient, without leaking the URL with dataset "pushEΓÇª 0.03s  
+  Γ£ô it treats a connection error or timeout as transient, without leaking the URL with dataset "pushEΓÇª 0.03s  
+  Γ£ô it treats a malformed non-JSON success body as transient with dataset "findPatient"                0.02s  
+  Γ£ô it treats a malformed non-JSON success body as transient with dataset "pushEncounter"              0.02s  
+  Γ£ô it treats a malformed non-JSON 4xx as permanent with no code, and a 5xx as transient with datasetΓÇª 0.02s  
+  Γ£ô it treats a malformed non-JSON 4xx as permanent with no code, and a 5xx as transient with datasetΓÇª 0.03s  
+  Γ£ô it never retries on its own                                                                        0.02s  
+  Γ£ô it throws without sending anything when not configured, and health is false with ('token')         0.02s  
+  Γ£ô it throws without sending anything when not configured, and health is false with ('base_url')      0.02s  
+  Γ£ô it reports health only on 200 with status ok, and never throws with dataset "ok"                   0.02s  
+  Γ£ô it reports health only on 200 with status ok, and never throws with dataset "degraded"             0.02s  
+  Γ£ô it reports health only on 200 with status ok, and never throws with (Closure Object (), false)     0.02s  
+  Γ£ô it reports health only on 200 with status ok, and never throws with dataset "non-JSON"             0.02s  
+  Γ£ô it reports health only on 200 with status ok, and never throws with dataset "connection error"     0.02s  
+  Γ£ô it never logs or rethrows response bodies, patient data or the token                               0.03s  
+  Γ£ô it chis:health exits 0 when healthy, never printing the token                                      0.03s  
+  Γ£ô it chis:health exits 1 when CHIS is down, never printing the token                                 0.02s  
+
+   PASS  Tests\Feature\ChisDemoSeederTest
+  Γ£ô it refuses to run outside the local environment                                                    0.09s  
+  Γ£ô it creates one consistent active consultation, and nothing on a second run                         0.04s  
+  Γ£ô it tells you to run the QA seeder when the accounts are missing                                    0.09s  
+  Γ£ô it lets the seeded consultation be completed by the physician                                      0.05s  
+
+   PASS  Tests\Feature\ChisEncounterSyncTest
+  Γ£ô it builds the exact contract payload for a general consultation                                    0.03s  
+  Γ£ô it links a follow-up to its parent session, and rejects one without a parent                       0.03s  
+  Γ£ô it normalises symptoms and skips invalid entries                                                   0.03s  
+  Γ£ô it is invalid when no valid symptom remains                                                        0.03s  
+  Γ£ô it enforces the contract length limits without truncating                                          0.03s  
+  Γ£ô it includes only the prescription name and type, never its path, and no forbidden data             0.03s  
+  Γ£ô it queues the sync once, after commit, for an eligible patient                                     0.04s  
+  Γ£ô it never queues the same session twice                                                             0.03s  
+  Γ£ô it marks the session skipped, without queueing, when the patient has no CLSU ID                    0.05s  
+  Γ£ô it syncs a patient who never gave consent, under the medical treatment basis                       0.05s  
+  Γ£ô it still completes when CHIS is down, even with a synchronous queue                                0.05s  
+  Γ£ô it records synced with the CHIS reference on 201 and on an identical-resend 200 with (201)         0.03s  
+  Γ£ô it records synced with the CHIS reference on 201 and on an identical-resend 200 with (200)         0.03s  
+  Γ£ô it records a permanent rejection as failed with its code, without retrying with (409, 'ENCOUNTER_ΓÇª 0.03s  
+  Γ£ô it records a permanent rejection as failed with its code, without retrying with (422, 'VALIDATIONΓÇª 0.04s  
+  Γ£ô it records a permanent rejection as failed with its code, without retrying with (404, 'PATIENT_NOΓÇª 0.04s  
+  Γ£ô it keeps a transient failure pending, counts the attempt and rethrows for the queue with (ClosureΓÇª 0.03s  
+  Γ£ô it keeps a transient failure pending, counts the attempt and rethrows for the queue with datasetΓÇª  0.03s  
+  Γ£ô it skips without any request when the CLSU ID was removed after completion                         0.03s  
+  Γ£ô it does nothing for a session that is already synced                                               0.03s  
+  Γ£ô it fails an invalid payload locally without sending it                                             0.03s  
+  Γ£ô it leaves the session pending when the job finally gives up                                        0.04s  
+  Γ£ô it is configured to retry with backoff and stay unique per session                                 0.03s  
+  Γ£ô it serializes with only the session id, never clinical data                                        0.03s  
+  Γ£ô it re-queues only pending sessions untouched for over 10 minutes                                   0.04s  
+  Γ£ô it chis:health --patient reports a found patient by name only                                      0.03s  
+  Γ£ô it chis:health --patient reports not found and errors                                              0.03s  
+  Γ£ô it chis:send-skipped is a dry run that lists ids and changes nothing                               0.03s  
+  Γ£ô it chis:send-skipped --confirm requeues only skipped/no_consent rows                               0.04s  
+  Γ£ô it a requeued no_consent session is then synced with the lawful basis                              0.03s  
+  Γ£ô it writes exactly one audit row per push, with outcome, status, reason, reference and duration wiΓÇª 0.03s  
+  Γ£ô it writes exactly one audit row per push, with outcome, status, reason, reference and duration wiΓÇª 0.03s  
+  Γ£ô it writes exactly one audit row per push, with outcome, status, reason, reference and duration wiΓÇª 0.03s  
+  Γ£ô it writes exactly one audit row per push, with outcome, status, reason, reference and duration wiΓÇª 0.03s  
+  Γ£ô it writes exactly one audit row per push, with outcome, status, reason, reference and duration wiΓÇª 0.04s  
+  Γ£ô it writes no audit row when no call is made with dataset "skipped (CLSU ID removed)"               0.03s  
+  Γ£ô it writes no audit row when no call is made with dataset "invalid payload"                         0.04s  
+  Γ£ô it writes no audit row when no call is made with dataset "already synced"                          0.03s  
+  Γ£ô it still syncs when the audit write fails                                                          0.03s  
+  Γ£ô it stores no clinical text or token in the audit row                                               0.03s  
+
+   PASS  Tests\Feature\ChisPrivacyNoticeTest
+  Γ£ô it has no consent routes any more                                                                  0.07s  
+  Γ£ô it shows the privacy notice to patients, without any consent button                                0.06s  
+  Γ£ô it shows the privacy notice to patients only with ('nurse')                                        0.05s  
+  Γ£ô it shows the privacy notice to patients only with ('physician')                                    0.07s  
+  Γ£ô it shows the privacy notice to patients only with ('admin')                                        0.05s  
+  Γ£ô it tells the patient about CHIS where they submit a consultation request                           0.05s  
+  Γ£ô it describes the CHIS sharing in the public privacy policy                                         0.08s  
+
+   PASS  Tests\Feature\ChisProfileTest
+  Γ£ô it lets the assigned physician view the profile                                                    0.04s  
+  Γ£ô it forbids everyone else, without any CHIS call or audit row with ('other physician')              0.03s  
+  Γ£ô it forbids everyone else, without any CHIS call or audit row with ('other patient')                0.04s  
+  Γ£ô it forbids everyone else, without any CHIS call or audit row with ('nurse')                        0.03s  
+  Γ£ô it forbids everyone else, without any CHIS call or audit row with ('admin')                        0.04s  
+  Γ£ô it lets the patient view their own profile, audited as a self-view                                 0.04s  
+  Γ£ô it lets the patient view their record from a completed session                                     0.03s  
+  Γ£ô it fails closed for the patient too when the audit row cannot be written                           0.03s  
+  Γ£ô it shows the patient no CHIS name on an identity mismatch                                          0.03s  
+  Γ£ô it forbids a session that is not active or completed                                               0.04s  
+  Γ£ô it makes no call and writes no audit row without a CLSU ID                                         0.04s  
+  Γ£ô it looks up a patient who never consented                                                          0.03s  
+  Γ£ô it returns only the minimised profile, uncached, with one audit row                                0.09s  
+  Γ£ô it maps lookup failures to a state and an audit outcome with dataset "not found"                   0.03s  
+  Γ£ô it maps lookup failures to a state and an audit outcome with dataset "unavailable"                 0.03s  
+  Γ£ô it maps lookup failures to a state and an audit outcome with dataset "rejected"                    0.04s  
+  Γ£ô it returns no data and no CHIS name on an identity mismatch                                        0.04s  
+  Γ£ô it fails closed: no profile when the audit row cannot be written                                   0.03s  
+  Γ£ô it persists nothing from the CHIS response, cache table included                                   0.04s  
+  Γ£ô it replaces the placeholder tab for the physician                                                  0.06s  
+  Γ£ô it gives the patient a read-only view of their own record                                          0.06s  
+  Γ£ô it lets a patient view their own record from the profile, without any consultation                 0.03s  
+  Γ£ô it only ever looks up the signed-in patient                                                        0.03s  
+  Γ£ô it forbids staff the profile endpoint, without any CHIS call or audit row with ('nurse')           0.03s  
+  Γ£ô it forbids staff the profile endpoint, without any CHIS call or audit row with ('physician')       0.03s  
+  Γ£ô it forbids staff the profile endpoint, without any CHIS call or audit row with ('admin')           0.04s  
+  Γ£ô it requires sign-in for the profile endpoint                                                       0.03s  
+  Γ£ô it makes no call from the profile without a CLSU ID                                                0.03s  
+  Γ£ô it shows nothing from the profile on an identity mismatch                                          0.03s  
+  Γ£ô it fails closed from the profile when the audit row cannot be written                              0.03s  
+  Γ£ô it shows the record section on the patient profile without calling CHIS                            0.06s  
+  Γ£ô it does not show the record section to staff with ('nurse')                                        0.05s  
+  Γ£ô it does not show the record section to staff with ('physician')                                    0.05s  
+  Γ£ô it does not show the record section to staff with ('admin')                                        0.05s  
+  Γ£ô it matches names ignoring case, accents, punctuation and spacing with dataset "same"               0.02s  
+  Γ£ô it matches names ignoring case, accents, punctuation and spacing with dataset "case"               0.02s  
+  Γ£ô it matches names ignoring case, accents, punctuation and spacing with dataset "accents"            0.06s  
+  Γ£ô it matches names ignoring case, accents, punctuation and spacing with dataset "extra spaces"       0.03s  
+  Γ£ô it matches names ignoring case, accents, punctuation and spacing with dataset "punctuation"        0.03s  
+  Γ£ô it matches names ignoring case, accents, punctuation and spacing with dataset "apostrophe"         0.02s  
+  Γ£ô it matches names ignoring case, accents, punctuation and spacing with dataset "different first naΓÇª 0.03s  
+  Γ£ô it matches names ignoring case, accents, punctuation and spacing with dataset "different last namΓÇª 0.02s  
+  Γ£ô it matches names ignoring case, accents, punctuation and spacing with dataset "empty names neverΓÇª  0.02s  
+  Γ£ô it matches names ignoring case, accents, punctuation and spacing with dataset "missing keys"       0.02s  
+
+   PASS  Tests\Feature\ClsuIdTest
+  Γ£ô it rejects a trailing newline when called directly, bypassing TrimStrings                          0.06s  
+  Γ£ô it accepts every registrar format at registration with dataset "student"                           0.04s  
+  Γ£ô it accepts every registrar format at registration with dataset "staff/faculty"                     0.05s  
+  Γ£ô it accepts every registrar format at registration with dataset "long-tenured"                      0.05s  
+  Γ£ô it rejects malformed ids at registration with a hint showing valid ones with ('23-1')              0.08s  
+  Γ£ô it rejects malformed ids at registration with a hint showing valid ones with ('2023')              0.03s  
+  Γ£ô it rejects malformed ids at registration with a hint showing valid ones with ('abc')               0.03s  
+  Γ£ô it rejects malformed ids at registration with a hint showing valid ones with ('23-0001x')          0.03s  
+  Γ£ô it rejects an id already taken at registration                                                     0.03s  
+  Γ£ô it trims surrounding whitespace at registration                                                    0.04s  
+  Γ£ô it lets a user with no id set one once, then ignores later changes                                 0.03s  
+  Γ£ô it never lets a crafted request change or blank an id that is already set with dataset "differentΓÇª 0.03s  
+  Γ£ô it never lets a crafted request change or blank an id that is already set with dataset "empty strΓÇª 0.03s  
+  Γ£ô it never lets a crafted request change or blank an id that is already set with dataset "null"      0.04s  
+  Γ£ô it applies format and uniqueness when a user sets their id on the profile                          0.04s  
+  Γ£ô it shows a set id read-only with no submittable field                                              0.07s  
+  Γ£ô it enforces format and uniqueness when an admin creates a user                                     0.04s  
+  Γ£ô it lets an admin change an existing id, ignoring the user own current one                          0.05s  
+  Γ£ô it turns empty strings into NULL and trims before adding the index                                 0.05s  
+  Γ£ô it fails naming the duplicates and leaves the data untouched                                       0.03s  
+  Γ£ô it seeds the CHIS patient ids and is idempotent                                                    0.04s  
+  Γ£ô it backfills a missing id on an existing QA account but never overwrites one                       0.04s  
+  Γ£ô it skips a QA account whose id is already held by someone else                                     0.04s  
+
+   PASS  Tests\Feature\ConsultationAccessTest
+  Γ£ô it allows a patient to view only their own consultation details                                    0.08s  
+  Γ£ô it shows a follow-up badge and a link back to the original consultation                            0.05s  
+  Γ£ô it shows the assigned physician's name and specialization on the consultation details page         0.05s  
+  Γ£ô it omits the assigned physician section when no physician has been assigned yet                    0.05s  
+
+   PASS  Tests\Feature\ConsultationAdditionalInformationTest
+  Γ£ô it persists additional_notes into the additional_information column                                0.04s  
+  Γ£ô it stores a null additional_information when the field is omitted, since it is optional            0.03s  
+  Γ£ô it rejects an additional_notes value beyond the 1000 character limit                               0.03s  
+  Γ£ô it shows Additional Information, not Concern Category, on the nurse consultation inbox modal       0.06s  
+
+   PASS  Tests\Feature\ConsultationAttachmentMigrationTest
+  Γ£ô it moves a public consultation attachment to the private disk and rewrites the entry               0.04s  
+  Γ£ô it handles a bare /storage path entry as well as a full asset url                                  0.06s  
+  Γ£ô it leaves cloudinary references and legacy remote urls untouched                                   0.04s  
+  Γ£ô it migrates only the local entry in a mixed row                                                    0.05s  
+  Γ£ô it reports a missing consultation attachment instead of silently rewriting it                      0.04s  
+  Γ£ô it does not touch anything during a dry run                                                        0.04s  
+  Γ£ô it is safe to run twice                                                                            0.04s  
+  Γ£ô it serves a migrated attachment through the authorized route afterwards                            0.05s  
+  Γ£ô it still serves an unmigrated legacy attachment through the route, without redirecting to it       0.05s  
+
+   PASS  Tests\Feature\ConsultationCancellationNotificationTest
+  Γ£ô it notifies the assigned nurse with a dedicated type when a patient cancels                        0.05s  
+  Γ£ô it does not notify anyone when a cancelled request has no assigned nurse                           0.03s  
+
+   PASS  Tests\Feature\ConsultationCommonReasonsUiTest
+  Γ£ô it renders every common reason on both routes that serve the form with ('newconsultation')         0.06s  
+  Γ£ô it renders every common reason on both routes that serve the form with ('consultations.create')    0.05s  
+  Γ£ô it keeps the reason textarea as the only submitted reason value                                    0.05s  
+  Γ£ô it leaves the reason textarea editable and required                                                0.05s  
+
+   WARN  Tests\Feature\ConsultationCompletionVideoTest
+  Γ£ô it refuses to complete a consultation with a blank required clinical field                         0.03s  
+  Γ£ô it closes the active video session when the consultation is completed                              0.05s  
+  Γ£ô it completes a consultation that never had a video session without creating one                    0.05s  
+  Γ£ô it keeps the video session row as history after completion                                         0.06s  
+  Γ£ô it leaves the room name untouched when closing the video session                                   0.05s  
+  Γ£ô it stays idempotent on a second completion and does not overwrite ended_at                         0.06s  
+  Γ£ô it rejects a physician video start after the consultation is completed                             0.06s  
+  Γ£ô it rejects a patient video join after the consultation is completed                                0.06s  
+  Γ£ô it does not close another consultation's active video session                                      0.06s  
+  Γ£ô it does not close an independent follow-up consultation's video session                            0.06s  
+  - it still completes the booked schedule slot alongside the video session ΓåÆ Pre-existing: schedule_ΓÇª 0.06s  
+  Γ£ô it rolls back the video closure when the completion transaction fails                              0.04s  
+
+   PASS  Tests\Feature\ConsultationConcurrencyTest
+  Γ£ô it allows only one physician to successfully start the same consultation request                   0.05s  
+  Γ£ô it allows only one nurse to claim the same pending consultation request                            0.04s  
+  Γ£ô it allows only one nurse to forward the same follow-up request                                     0.04s  
+  Γ£ô it rejects physician start after patient cancellation commits first                                0.10s  
+  Γ£ô it rejects nurse claim after patient cancellation commits first                                    0.04s  
+  Γ£ô it rejects patient cancellation after physician start commits first                                0.03s  
+  Γ£ô it allows only one physician approval path for forwarded follow-up and creates one follow-up sessΓÇª 0.05s  
+  Γ£ô it rejects physician follow-up decision after patient follow-up cancellation commits first         0.04s  
+
+   PASS  Tests\Feature\ConsultationHistoryExportUiTest
+  Γ£ô it renders the export control on the patient consultation history page                             0.06s  
+  Γ£ô it links the patient history export control to the CSV and PDF routes                              0.05s  
+  Γ£ô it preserves the patient's currently selected filters in the export links                          0.05s  
+  Γ£ô it still renders existing patient history content alongside the export control                     0.05s  
+  Γ£ô it renders the export control on the physician consultation history page                           0.05s  
+  Γ£ô it links the physician history export control to the CSV and PDF routes, scoped to that physician  0.06s  
+  Γ£ô it preserves the physician's currently selected filters, including search, in the export links     0.06s  
+  Γ£ô it omits the search parameter from the physician export links when no search is active             0.06s  
+  Γ£ô it does not point one physician's export link at another physician's id                            0.05s  
+  Γ£ô it still renders existing physician history content alongside the export control                   0.05s  
+  Γ£ô it renders the export control on the nurse consultation history page                               0.05s  
+  Γ£ô it links the nurse history export control to the CSV and PDF routes, scoped to that nurse          0.05s  
+  Γ£ô it preserves the nurse's currently selected filters, including search, in the export links         0.05s  
+  Γ£ô it does not point one nurse's export link at another nurse's id                                    0.05s  
+  Γ£ô it still renders existing nurse history content alongside the export control                       0.06s  
+  Γ£ô it does not render a history export control on the nurse dashboard, which has no history export rΓÇª 0.06s  
+  Γ£ô it confirms the nurse consultation-history export route now exists, and admin's still does not     0.03s  
+
+   PASS  Tests\Feature\ConsultationHistoryTest
+  Γ£ô it patient history date_filter=today returns only consultations submitted today                    0.08s  
+  Γ£ô it patient history date_filter=last_7_days includes day 6 and excludes day 8                       0.05s  
+  Γ£ô it patient history date_filter=last_30_days includes day 29 and excludes day 31                    0.05s  
+  Γ£ô it patient history date_filter=all returns consultations of any age                                0.05s  
+  Γ£ô it patient history filters by each concluded status with ('completed')                             0.05s  
+  Γ£ô it patient history filters by each concluded status with ('cancelled')                             0.05s  
+  Γ£ô it patient history filters by each concluded status with ('rejected')                              0.05s  
+  Γ£ô it patient history consultation_type=follow_up returns only follow-ups                             0.05s  
+  Γ£ô it patient history consultation_type=general returns non-follow-up consultations                   0.05s  
+  Γ£ô it patient history falls back to all for every invalid filter value                                0.05s  
+  Γ£ô it patient history defaults every filter to all when none are supplied                             0.04s  
+  Γ£ô it patient history never returns another patient's consultations                                   0.05s  
+  Γ£ô it patient history orders consultations by submitted_at descending                                 0.05s  
+  Γ£ô it patient history includes an in-flight request whose session is completed                        0.05s  
+  Γ£ô it patient history excludes an in-flight request with no completed session                         0.07s  
+  Γ£ô it patient history merges rejected follow-up requests into historyItems                            0.05s  
+  Γ£ô it patient history sorts merged historyItems by their synthetic sort_at descending                 0.05s  
+  Γ£ô it patient history keeps rejected follow-ups when status=rejected                                  0.05s  
+  Γ£ô it patient history eliminates rejected follow-ups for any non-rejected status filter with ('complΓÇª 0.04s  
+  Γ£ô it patient history eliminates rejected follow-ups for any non-rejected status filter with ('canceΓÇª 0.05s  
+  Γ£ô it patient history eliminates rejected follow-ups when consultation_type=general                   0.05s  
+  Γ£ô it patient history keeps rejected follow-ups when consultation_type=follow_up, which applies no cΓÇª 0.05s  
+  Γ£ô it patient history filters rejected follow-ups on updated_at, not submitted_at                     0.05s  
+  Γ£ô it patient history never returns another patient's rejected follow-up requests                     0.05s  
+  Γ£ô it physician history date_filter=today returns only consultations submitted today                  0.06s  
+  Γ£ô it physician history date_filter=last_7_days includes day 6 and excludes day 8                     0.05s  
+  Γ£ô it physician history date_filter=last_30_days includes day 29 and excludes day 31                  0.06s  
+  Γ£ô it physician history date_filter=all returns consultations of any age                              0.06s  
+  Γ£ô it physician history filters by each concluded status with ('completed')                           0.06s  
+  Γ£ô it physician history filters by each concluded status with ('cancelled')                           0.06s  
+  Γ£ô it physician history filters by each concluded status with ('rejected')                            0.05s  
+  Γ£ô it physician history consultation_type=general returns non-follow-up consultations                 0.05s  
+  Γ£ô it physician history searches on patient first and last name with ('Mario')                        0.06s  
+  Γ£ô it physician history searches on patient first and last name with ('Santos')                       0.06s  
+  Γ£ô it physician history searches on nurse name as well as patient name                                0.07s  
+  Γ£ô it physician history trims surrounding whitespace from the search term                             0.07s  
+  Γ£ô it physician history treats a whitespace-only search as no search at all                           0.05s  
+  Γ£ô it physician history falls back to all for every invalid filter value and keeps the search key     0.05s  
+  Γ£ô it physician history never returns another physician's consultations                               0.05s  
+  Γ£ô it physician history orders consultations by updated_at descending, not submitted_at               0.06s  
+  Γ£ô it physician history eager-loads patient, nurse and consultationSession relations                  0.06s  
+  Γ£ô it physician history decorates each row with has_existing_follow_up                                0.07s  
+  Γ£ô it physician history returns the partial as JSON for an ajax request                               0.04s  
+  Γ£ô it physician history refuses another physician's route parameter                                   0.03s  
+  Γ£ô it physician history refuses a nurse                                                               0.03s  
+  Γ£ô it patient history returns an empty result for a non-patient rather than another role's data       0.06s  
+  Γ£ô it authenticated nurse can access their own history                                                0.05s  
+  Γ£ô it nurse history refuses another nurse's route parameter                                           0.03s  
+  Γ£ô it nurse history refuses a physician                                                               0.03s  
+  Γ£ô it nurse history refuses a patient                                                                 0.03s  
+  Γ£ô it nurse history refuses an admin                                                                  0.03s  
+  Γ£ô it nurse history redirects a guest to login                                                        0.03s  
+  Γ£ô it nurse history returns the partial as JSON for an ajax request                                   0.04s  
+  Γ£ô it nurse history renders the empty state when the nurse has no history                             0.05s  
+  Γ£ô it nurse history includes a follow-up consultation inherited from the nurse's original request     0.05s  
+  Γ£ô it nurse history filters by date_filter, status, and consultation_type together                    0.06s  
+  Γ£ô it nurse history never returns another nurse's consultations                                       0.06s  
+
+   PASS  Tests\Feature\ConsultationIntakeAvailabilityUiTest
+  Γ£ô it renders the newconsultation page as available when the service can accept requests              0.10s  
+  Γ£ô it ships the client-side guard that confines the patient to step 1 while intake is closed          0.05s  
+  Γ£ô it renders the newconsultation page as unavailable when no physician has intake open               0.04s  
+  Γ£ô it does not leak any physician identity onto the newconsultation page                              0.05s  
+  Γ£ô it renders the patient dashboard as available when the service can accept requests                 0.05s  
+  Γ£ô it renders the patient dashboard as unavailable with the next scheduled window when intake is cloΓÇª 0.05s  
+  Γ£ô it renders the patient dashboard as unavailable with no schedule hint when no physician has one    0.06s  
+  Γ£ô it lists this week's recurring hours on the patient dashboard, deduplicated and without physicianΓÇª 0.05s  
+  Γ£ô it renders the consultations.create page as available when the service can accept requests         0.05s  
+  Γ£ô it renders the consultations.create page as unavailable when intake is closed                      0.04s  
+  Γ£ô it does not compute intake availability at all for a patient with a duplicate request              0.03s  
+  Γ£ô it still refuses submission with 503 even though the page was rendered as available                0.05s  
+  Γ£ô it exposes the exact 503 response the frontend recognizes by status code                           0.03s  
+  Γ£ô it still returns the duplicate-request response ahead of the availability gate                     0.03s  
+  Γ£ô it leaves an active consultation active while new intake is unavailable                            0.03s  
+  Γ£ô it leaves physician-created follow-ups unaffected while new intake is unavailable                  0.03s  
+
+   PASS  Tests\Feature\ConsultationIntakeGateTest
+  Γ£ô it lets a patient submit when the service can take a new consultation                              0.05s  
+  Γ£ô it still notifies nurses when an accepted submission goes through the gate                         0.03s  
+  Γ£ô it still stores attachments on an accepted submission, on the private disk                         3.22s  
+  Γ£ô it refuses a new submission with 503 when the service cannot take one                              0.06s  
+  Γ£ô it creates no consultation request when the service is unavailable                                 0.04s  
+  Γ£ô it sends no nurse notification when the service is unavailable                                     0.05s  
+  Γ£ô it does not process attachments when the service is unavailable                                    0.04s  
+  Γ£ô it does not disclose anything about individual physicians when refusing                            0.04s  
+  Γ£ô it refuses when no physician has intake open                                                       0.04s  
+  Γ£ô it refuses when the only open intake session is stale                                              0.04s  
+  Γ£ô it refuses when the physician holding intake is offline                                            0.05s  
+  Γ£ô it refuses when the physician presence has gone stale                                              0.03s  
+  Γ£ô it refuses when the physician account is not active                                                0.03s  
+  Γ£ô it refuses when the pending queue has reached the configured limit                                 0.04s  
+  Γ£ô it accepts again once the queue drops below the configured limit                                   0.04s  
+  Γ£ô it accepts when at least one eligible physician has valid intake with dataset "first physician avΓÇª 0.04s  
+  Γ£ô it accepts when at least one eligible physician has valid intake with dataset "second physician aΓÇª 0.04s  
+  Γ£ô it refuses when every eligible physician is unavailable                                            0.05s  
+  Γ£ô it still refuses a duplicate submission with the existing 422 while the service is available       0.04s  
+  Γ£ô it reports the duplicate, not the outage, when a patient with an open request submits while unavaΓÇª 0.03s  
+  Γ£ô it leaves every existing consultation untouched when a submission is refused                       0.05s  
+  Γ£ô it does not gate the nurse workflow on a request that was already accepted                         0.04s  
+  Γ£ô it does not gate physician-initiated follow-ups when new patient intake is closed                  0.03s  
+
+   PASS  Tests\Feature\ConsultationMessageAttachmentLimitsTest
+  Γ£ô it accepts an image at or under the 10 MB cap                                                      1.01s  
+  Γ£ô it rejects an image over the 10 MB cap                                                             0.05s  
+  Γ£ô it accepts a PDF at or under the 10 MB cap                                                         0.97s  
+  Γ£ô it rejects a PDF over the 10 MB cap                                                                0.04s  
+  Γ£ô it accepts a DOC and a DOCX at or under the 10 MB cap                                              2.51s  
+  Γ£ô it rejects a document over the 10 MB cap                                                           0.04s  
+  Γ£ô it rejects an unsupported file type                                                                0.06s  
+  Γ£ô it accepts an MP4 video under the 50 MB cap                                                        0.88s  
+  Γ£ô it rejects a video over the 50 MB cap                                                              0.04s  
+  Γ£ô it rejects a non-MP4 video type                                                                    0.04s  
+  Γ£ô it rejects two videos on the same message                                                          0.04s  
+  Γ£ô it accepts one video plus two normal attachments on the same message                               3.01s  
+  Γ£ô it accepts 3 attachments on one message                                                            2.86s  
+  Γ£ô it rejects 4 attachments on one message                                                            0.05s  
+
+   PASS  Tests\Feature\ConsultationMessagePerformanceTest
+  Γ£ô it returns the created plain-text message in the same shape index() returns                        0.07s  
+  Γ£ô it returns attachments on the created message with working download urls                           0.05s  
+  Γ£ô it lets a browser cache an attachment privately but never publicly                                 0.08s  
+  Γ£ô it still refuses an attachment download to someone outside the consultation                        0.05s  
+  Γ£ô it still refuses an attachment download to a guest                                                 0.05s  
+  Γ£ô it rejects an empty message exactly as before                                                      0.04s  
+  Γ£ô it bounds the cloudinary upload timeout well below the sdk default                                 0.03s  
+
+   PASS  Tests\Feature\ConsultationMessagingUiTest
+  Γ£ô it keeps every composer binding the send/attachment flow depends on                                0.09s  
+  Γ£ô it lets a single pending file be removed and previews it as an image when applicable               0.07s  
+  Γ£ô it previews a sent image attachment inline in the chat bubble via the shared popup                 0.06s  
+  Γ£ô it opens a video attachment in the shared popup instead of navigating to it                        0.06s  
+  Γ£ô it keeps the scroll container id the auto-scroll looks up                                          0.07s  
+  Γ£ô it wires the prescription preview popup and its image-only thumbnail gates                         0.07s  
+  Γ£ô it lets the physician cancel a selected prescription file before saving                            0.07s  
+  Γ£ô it renders all three consultation tabs                                                             0.07s  
+  Γ£ô it heads the page with the other participant, not the viewer                                       0.09s  
+  Γ£ô it hides the mobile floating action button on the messaging page for both participants             0.12s  
+  Γ£ô it replaces the composer with a read-only notice once the consultation is completed                0.06s  
+  Γ£ô it shows the patient a TAM evaluation prompt linking to the Google Form once the consultation isΓÇª  0.06s  
+  Γ£ô it distinguishes dismissing the TAM modal from actually clicking through to the evaluation form    0.06s  
+  Γ£ô it does not show the TAM evaluation prompt to a patient while the consultation is still active     0.06s  
+  Γ£ô it carries the session consultation_status through the existing message poll endpoint              0.11s  
+  Γ£ô it wires fetchMessages() to update consultationStatus and watches it to trigger the TAM prompt     0.07s  
+  Γ£ô it does not render the patient TAM evaluation prompt for the physician viewing a completed consulΓÇª 0.06s  
+
+   WARN  Tests\Feature\ConsultationPriorityDefaultTest
+  - it leaves priority_level null on a freshly submitted consultation request ΓåÆ Pre-existing: prioritΓÇª 0.04s  
+
+   PASS  Tests\Feature\ConsultationReminderCommandTest
+  Γ£ô it emails a reminder for a consultation scheduled within the next 24 hours                         0.04s  
+  Γ£ô it does not email a reminder for a consultation more than 24 hours away                            0.03s  
+  Γ£ô it does not send a duplicate reminder on a second run                                              0.03s  
+  Γ£ô it does not email a reminder for a slot that has already been reminded                             0.03s  
+  Γ£ô it does not email a reminder for a slot that is not booked                                         0.03s  
+  Γ£ô it does not email a reminder for a slot whose window already started                               0.03s  
+  Γ£ô it sends a fresh reminder for a slot after it is released by a reschedule and rebooked             0.09s  
+
+   PASS  Tests\Feature\ConsultationSymptomOnsetDateTest
+  Γ£ô it rejects a symptom whose onset date is in the future                                             0.05s  
+  Γ£ô it rejects a symptom dated today with a time later than now                                        0.03s  
+  Γ£ô it accepts a symptom dated today with a time earlier than now                                      0.03s  
+  Γ£ô it accepts a symptom with a past onset date                                                        0.03s  
+  Γ£ô it still accepts a symptom with no onset date, since date/time stay optional                       0.03s  
+  Γ£ô it rejects an unparseable onset date with a 422 instead of a server error                          0.03s  
+  Γ£ô it rejects the whole request when any one of several symptoms has a future onset                   0.03s  
+
+   PASS  Tests\Feature\ConsultationSymptomSeverityDefaultTest
+  Γ£ô it never initializes a selected symptom with a pre-chosen severity                                 0.03s  
+  Γ£ô it blocks advancing to the review step and blocks submission when a symptom has no severity        0.02s  
+
+   PASS  Tests\Feature\ConsultationSymptomSeverityRequiredTest
+  Γ£ô it rejects a symptom with no severity selected                                                     0.04s  
+  Γ£ô it rejects a symptom whose severity key is missing entirely                                        0.03s  
+  Γ£ô it rejects a severity value outside the 1-4 scale                                                  0.03s  
+  Γ£ô it rejects the whole request when any one of several symptoms has no severity                      0.03s  
+  Γ£ô it accepts every valid severity value on the 1-4 scale with (1)                                    0.04s  
+  Γ£ô it accepts every valid severity value on the 1-4 scale with (2)                                    0.04s  
+  Γ£ô it accepts every valid severity value on the 1-4 scale with (3)                                    0.03s  
+  Γ£ô it accepts every valid severity value on the 1-4 scale with (4)                                    0.03s  
+
+   PASS  Tests\Feature\ConsultationTriageAuthorizationTest
+  Γ£ô it refuses approval to every role except nurse with ('patient')                                    0.04s  
+  Γ£ô it refuses approval to every role except nurse with ('physician')                                  0.04s  
+  Γ£ô it refuses approval to every role except nurse with ('admin')                                      0.03s  
+  Γ£ô it refuses approval from the consultation owner themselves                                         0.03s  
+  Γ£ô it lets a nurse approve a pending consultation                                                     0.03s  
+  Γ£ô it still enforces workflow state for a nurse                                                       0.03s  
+  Γ£ô it refuses approval to a guest                                                                     0.03s  
+  Γ£ô it refuses rejection to every role except nurse with ('patient')                                   0.03s  
+  Γ£ô it refuses rejection to every role except nurse with ('physician')                                 0.03s  
+  Γ£ô it refuses rejection to every role except nurse with ('admin')                                     0.03s  
+  Γ£ô it refuses rejection from the consultation owner themselves                                        0.03s  
+  Γ£ô it lets a nurse reject a pending consultation and records who did it                               0.03s  
+  Γ£ô it refuses rejection of a request another nurse already claimed                                    0.03s  
+  Γ£ô it refuses rejection to a guest                                                                    0.04s  
+
+   PASS  Tests\Feature\ConsultationVideoAccessTest
+  Γ£ô it lets the assigned physician start the video consultation                                        0.21s  
+  Γ£ô it refuses to let an unassigned physician start the video consultation                             0.04s  
+  Γ£ô it refuses to let a patient start a video consultation                                             0.04s  
+  Γ£ô it lets the patient join a video consultation the physician already started                        0.04s  
+  Γ£ô it refuses to let the patient join before the physician has started, and creates nothing           0.03s  
+  Γ£ô it refuses to let a patient join another patient's consultation                                    0.04s  
+  Γ£ô it refuses to let a nurse start or join the video consultation                                     0.04s  
+  Γ£ô it refuses video on a completed consultation                                                       0.04s  
+  Γ£ô it refuses video on a scheduled consultation that has not started                                  0.04s  
+  Γ£ô it reuses the existing active video session when the physician starts again                        0.04s  
+  Γ£ô it cannot create a duplicate active video session from repeated concurrent starts                  0.05s  
+  Γ£ô it gives a follow-up consultation a different room from its parent                                 0.06s  
+  Γ£ô it lets the assigned physician end the video consultation                                          0.05s  
+  Γ£ô it refuses to let a patient end the video consultation                                             0.04s  
+  Γ£ô it starts a brand new room after the previous one was ended                                        0.05s  
+  Γ£ô it requires authentication for every video endpoint                                                0.03s  
+
+   PASS  Tests\Feature\ConsultationVideoJoinUiTest
+  Γ£ô it initializes videoActive to false and never seeds it from the server                             0.07s  
+  Γ£ô it gates the join affordance on videoActive and never automatically joins                          0.05s  
+  Γ£ô it wires the join button to the real authorized /video/join route, not a bypass                    0.05s  
+  Γ£ô it constructs the jitsi client only inside an authorized start/join success path, never on page lΓÇª 0.06s  
+  Γ£ô it reads only the active boolean from presence, never a room or credential field                   0.05s  
+  Γ£ô it never embeds a jitsi credential or hard-coded app identifier in the rendered page               0.05s  
+  Γ£ô it resets videoActive to false at the point the consultation is marked completed                   0.05s  
+  Γ£ô it tears down an in-progress call if presence reports the video session is no longer active        0.05s  
+  Γ£ô it offers the start affordance to the assigned physician only                                      0.09s  
+  Γ£ô it wires start to the authorized /video/start route and joins the room immediately                 0.06s  
+  Γ£ô it wires end to the authorized /video/end route and tears the call down locally                    0.06s  
+  Γ£ô it leaves the existing messaging and presence markup unchanged                                     0.05s  
+
+   PASS  Tests\Feature\ConsultationVideoPresenceTest
+  Γ£ô it reports video inactive when no video session has ever existed                                   0.04s  
+  Γ£ô it reports video active once the physician has started a video session                             0.03s  
+  Γ£ô it reports video inactive again once the video session has ended                                   0.03s  
+  Γ£ô it reports video inactive for a completed consultation even with a stale open row                  0.03s  
+  Γ£ô it never exposes any jitsi credential or identifier through presence                               0.03s  
+  Γ£ô it shows the same video state to both the patient and the physician                                0.05s  
+  Γ£ô it still refuses presence to a nurse                                                               0.03s  
+  Γ£ô it isolates video presence state per consultation session                                          0.04s  
+  Γ£ô it leaves the existing peer payload shape and values unchanged                                     0.03s  
+
+   PASS  Tests\Feature\ConsultationVideoSessionTest
+  Γ£ô it keeps historical video sessions for one consultation session, newest first                      0.04s  
+  Γ£ô it treats the only video session without an ended_at as the active one                             0.03s  
+  Γ£ô it reports no active video session once every video session has ended                              0.03s  
+  Γ£ô it locks the parent consultation session before reading the active video session                   0.03s  
+  Γ£ô it rejects a jitsi room name that is already in use                                                0.03s  
+  Γ£ô it removes video sessions when the consultation session is deleted                                 0.03s  
+  Γ£ô it gives a follow-up consultation session its own video session and room                           0.03s  
+
+   PASS  Tests\Feature\DashboardChartGridOverflowTest
+  Γ£ô it gives every grid wrapper around a chart an explicit base column count                           0.03s  
+
+   PASS  Tests\Feature\DashboardExportUiTest
+  Γ£ô it renders a nurse dashboard export link scoped to the authenticated nurse                         0.06s  
+  Γ£ô it renders a physician dashboard export link scoped to the authenticated physician                 0.06s  
+  Γ£ô it renders an admin dashboard export link with no route-bound owner                                0.05s  
+  Γ£ô it does not point one nurse's export link at another nurse's id                                    0.05s  
+  Γ£ô it preserves each non-custom preset in both export links with ('today')                            0.05s  
+  Γ£ô it preserves each non-custom preset in both export links with ('this_week')                        0.06s  
+  Γ£ô it preserves each non-custom preset in both export links with ('this_month')                       0.05s  
+  Γ£ô it preserves each non-custom preset in both export links with ('last_30_days')                     0.05s  
+  Γ£ô it preserves each non-custom preset in both export links with ('this_year')                        0.06s  
+  Γ£ô it carries start and end into the export links only when the resolved preset is custom             0.06s  
+  Γ£ô it omits start/end from the export links for a non-custom preset                                   0.05s  
+  Γ£ô it falls back to the dashboard's own default range when none is requested, matching the on-screenΓÇª 0.07s  
+  Γ£ô it reflects a custom range clamped by DateRange in the export links, not the raw requested end daΓÇª 0.06s  
+  Γ£ô it uses a real button element as the dropdown trigger                                              0.05s  
+  Γ£ô it gives CSV and PDF options meaningful visible text, not icon-only labels                         0.05s  
+  Γ£ô it still renders the existing filter-bar range select alongside the new export control             0.05s  
+
+   PASS  Tests\Feature\DashboardTest
+  Γ£ô admin users can access the dashboard                                                               0.07s  
+
+   PASS  Tests\Feature\ExampleTest
+  Γ£ô it returns a successful response                                                                   0.03s  
+
+   PASS  Tests\Feature\Export\ConsultationHistoryExportTest
+  Γ£ô it lets a patient export their own consultation history as CSV                                     0.03s  
+  Γ£ô it lets a patient export their own consultation history as PDF                                     3.08s  
+  Γ£ô it lets a physician export their own consultation history as CSV                                   0.03s  
+  Γ£ô it lets a physician export their own consultation history as PDF                                   0.25s  
+  Γ£ô it rejects a physician hitting the patient export route                                            0.03s  
+  Γ£ô it rejects a nurse hitting the patient export route                                                0.03s  
+  Γ£ô it rejects an admin hitting the patient export route                                               0.03s  
+  Γ£ô it exports only the authenticated patient's own records                                            0.03s  
+  Γ£ô it rejects a patient hitting the physician export route                                            0.03s  
+  Γ£ô it rejects a nurse hitting the physician export route                                              0.03s  
+  Γ£ô it rejects an admin hitting the physician export route                                             0.03s  
+  Γ£ô it rejects a physician exporting another physician's route parameter                               0.04s  
+  Γ£ô it honors patient date_filter exactly as the HTML page does                                        0.03s  
+  Γ£ô it honors patient status filter exactly as the HTML page does                                      0.03s  
+  Γ£ô it honors patient consultation_type filter exactly as the HTML page does                           0.03s  
+  Γ£ô it honors physician date_filter exactly as the HTML page does                                      0.03s  
+  Γ£ô it honors physician status filter exactly as the HTML page does                                    0.03s  
+  Γ£ô it honors physician consultation_type filter exactly as the HTML page does                         0.03s  
+  Γ£ô it honors physician search exactly as the HTML page does                                           0.03s  
+  Γ£ô it includes both a consultation and a rejected follow-up in the same patient CSV                   0.03s  
+  Γ£ô it distinguishes record types via the Record Type column exactly                                   0.03s  
+  Γ£ô it preserves the patient merged sort order: submitted_at for consultations, updated_at for rejectΓÇª 0.03s  
+  Γ£ô it orders the physician CSV by updated_at descending, not submitted_at                             0.04s  
+  Γ£ô it reproduces has_existing_follow_up matching the HTML page semantics                              0.03s  
+  Γ£ô it neutralizes a formula-injection attempt in a patient concern_category                           0.03s  
+  Γ£ô it round-trips a concern_category containing a comma, quote, and newline                           0.03s  
+  Γ£ô it round-trips UTF-8 in a physician export                                                         0.03s  
+  Γ£ô it handles a null symptoms_desc without throwing                                                   0.03s  
+  Γ£ô it handles a plain-string symptoms_desc without throwing                                           0.03s  
+  Γ£ô it handles an array of plain strings for symptoms_desc                                             0.03s  
+  Γ£ô it skips a malformed symptom entry missing a name without throwing                                 0.03s  
+  Γ£ô it renders a normally structured symptoms_desc as a comma-joined list                              0.03s  
+  Γ£ô it handles an empty symptoms_desc array without throwing                                           0.03s  
+  Γ£ô it returns 200 with a header row and a no-records note for an empty patient CSV                    0.03s  
+  Γ£ô it returns 200 with a header row and a no-records note for an empty physician CSV                  0.04s  
+  Γ£ô it returns a valid, non-throwing PDF for an empty patient export                                   0.35s  
+  Γ£ô it returns a valid, non-throwing PDF for an empty physician export                                 0.32s  
+  Γ£ô it shows the empty-state message in the rendered PDF view for zero rows                            0.02s  
+  Γ£ô it responds with application/pdf for the patient PDF export                                        0.32s  
+  Γ£ô it returns PDF magic bytes for the physician PDF export                                            0.25s  
+  Γ£ô it caps the PDF at 500 rows even when more records exist                                           0.37s  
+  Γ£ô it excludes the 501st row from the rendered PDF view                                               0.04s  
+  Γ£ô it does not cap the CSV export at 500 rows                                                         0.23s  
+  Γ£ô it shows a truncation warning in the PDF view when rows exceed the cap                             0.03s  
+  Γ£ô it shows no truncation warning in the PDF view when rows are within the cap                        0.02s  
+  Γ£ô it generates the patient CSV filename server-side                                                  0.03s  
+  Γ£ô it generates the physician PDF filename server-side                                                0.33s  
+  Γ£ô it rejects an unsupported format for the patient export                                            2.91s  
+  Γ£ô it rejects an unsupported format for the physician export                                          0.68s  
+  Γ£ô it sends no-store headers on the patient CSV export                                                0.03s  
+  Γ£ô it sends no-store headers on the physician PDF export                                              0.33s  
+  Γ£ô it never includes clinical field headers in the patient or physician export                        0.06s  
+  Γ£ô it includes the authenticated patient's canonical name as Generated By in the CSV                  0.04s  
+  Γ£ô it includes the authenticated patient's canonical name as Generated By in the PDF                  0.03s  
+  Γ£ô it includes the authenticated physician's canonical name as Generated By in the CSV                0.03s  
+  Γ£ô it carries the real authenticated physician's name into the PDF via the actual HTTP export endpoiΓÇª 0.32s  
+  Γ£ô it ignores a forged generated_by query parameter on the patient CSV export                         0.03s  
+  Γ£ô it ignores a forged generated_by query parameter on the physician CSV export                       0.03s  
+  Γ£ô it does not change existing patient CSV metadata rows or their values                              0.03s  
+  Γ£ô it does not change existing physician CSV metadata rows or their values                            0.03s  
+  Γ£ô it uses the "Role Full-Name Timeline History Report" CSV filename convention for a patient         0.03s  
+  Γ£ô it uses the "Role Full-Name Timeline History Report" PDF filename convention for a physician       0.32s  
+  Γ£ô it resolves each supported history timeline into the filename correctly with dataset "today"       0.04s  
+  Γ£ô it resolves each supported history timeline into the filename correctly with dataset "last_7_daysΓÇª 0.03s  
+  Γ£ô it resolves each supported history timeline into the filename correctly with dataset "last_30_dayΓÇª 0.03s  
+  Γ£ô it resolves each supported history timeline into the filename correctly with dataset "all"         0.03s  
+  Γ£ô it does not support a custom date range for history filenames, since none exists in the underlyinΓÇª 0.03s  
+  Γ£ô it uses the identical identity/timeline convention for patient CSV and PDF filenames               0.32s  
+  Γ£ô it sets the CSV report title (first row) to the history report title convention                    0.03s  
+  Γ£ô it sets the visible PDF report title to the history report title convention                        0.03s  
+  Γ£ô it cannot have its patient history filename identity manipulated by forged role/name query parameΓÇª 0.03s  
+  Γ£ô it cannot have its physician history filename identity manipulated by forged role/name query paraΓÇª 0.03s  
+  Γ£ô it lets a nurse export their own consultation history as CSV                                       0.03s  
+  Γ£ô it lets a nurse export their own consultation history as PDF                                       0.26s  
+  Γ£ô it rejects a patient hitting the nurse export route                                                0.04s  
+  Γ£ô it rejects a physician hitting the nurse export route                                              0.03s  
+  Γ£ô it rejects an admin hitting the nurse export route                                                 0.03s  
+  Γ£ô it rejects a nurse exporting another nurse's route parameter                                       0.03s  
+  Γ£ô it exports only the authenticated nurse's own records                                              0.03s  
+  Γ£ô it rejects an unsupported format for the nurse export                                              0.66s  
+  Γ£ô it returns 200 with a header row and a no-records note for an empty nurse CSV                      0.03s  
+  Γ£ô it returns a valid, non-throwing PDF for an empty nurse export                                     0.32s  
+  Γ£ô it produces nurseRows with the expected NURSE_HEADERS column count                                 0.03s  
+  Γ£ô it falls back to updated_at for nurseRows Completed At when there is no session                    0.03s  
+  Γ£ô it does not include clinical field or Has Existing Follow-up headers in the nurse export           0.02s  
+  Γ£ô it includes filter metadata rows in the nurse CSV export                                           0.04s  
+  Γ£ô it caps the nurse PDF at 500 rows even when more records exist                                     0.55s  
+  Γ£ô it sends no-store headers on the nurse CSV export                                                  0.03s  
+  Γ£ô it includes the authenticated nurse's canonical name as Generated By in the nurse CSV              0.08s  
+  Γ£ô it generates the nurse CSV filename server-side, ignoring a forged filename parameter              0.04s  
+
+   PASS  Tests\Feature\Export\ConsultationHistoryQueryTest
+  Γ£ô it normalizes valid filter values unchanged                                                        0.09s  
+  Γ£ô it falls back to all for an unrecognized value in each filter with dataset "dashboard vocabularyΓÇª  0.02s  
+  Γ£ô it falls back to all for an unrecognized value in each filter with dataset "empty strings"         0.03s  
+  Γ£ô it falls back to all for an unrecognized value in each filter with dataset "sql-ish junk"          0.02s  
+  Γ£ô it falls back to all when a filter value is null                                                   0.02s  
+  Γ£ô it does not accept dashboard DateRange presets, which are a separate vocabulary with ('this_week'ΓÇª 0.02s  
+  Γ£ô it does not accept dashboard DateRange presets, which are a separate vocabulary with ('this_monthΓÇª 0.02s  
+  Γ£ô it does not accept dashboard DateRange presets, which are a separate vocabulary with ('this_year'ΓÇª 0.02s  
+  Γ£ô it does not accept dashboard DateRange presets, which are a separate vocabulary with ('custom')    0.02s  
+  Γ£ô it still accepts the history-only date values that DateRange does not have with ('last_7_days')    0.02s  
+  Γ£ô it still accepts the history-only date values that DateRange does not have with ('all')            0.02s  
+  Γ£ô it still accepts the history-only date values that DateRange does not have with ('today')          0.02s  
+  Γ£ô it still accepts the history-only date values that DateRange does not have with ('last_30_days')   0.02s  
+  Γ£ô it exposes exactly the pre-existing allowed filter vocabularies                                    0.02s  
+  Γ£ô it scopes patient results to the given patient id only                                             0.03s  
+  Γ£ô it applies each patient date filter window with dataset "today includes today"                     0.03s  
+  Γ£ô it applies each patient date filter window with dataset "today excludes yesterday"                 0.03s  
+  Γ£ô it applies each patient date filter window with dataset "last_7_days includes day 6"               0.03s  
+  Γ£ô it applies each patient date filter window with dataset "last_7_days excludes day 8"               0.03s  
+  Γ£ô it applies each patient date filter window with dataset "last_30_days includes day 29"             0.03s  
+  Γ£ô it applies each patient date filter window with dataset "last_30_days excludes day 31"             0.03s  
+  Γ£ô it applies each patient date filter window with dataset "all includes very old"                    0.02s  
+  Γ£ô it applies the patient status filter                                                               0.03s  
+  Γ£ô it applies the patient consultation_type filter with dataset "follow_up"                           0.03s  
+  Γ£ô it applies the patient consultation_type filter with dataset "general"                             0.03s  
+  Γ£ô it orders patient results by submitted_at descending                                               0.03s  
+  Γ£ô it includes a non-concluded request whose session is completed                                     0.03s  
+  Γ£ô it does not eager-load relations for the patient query, matching the pre-existing page             0.03s  
+  Γ£ô it preserves the defensive whereNull type branch in the general filter SQL                         0.02s  
+  Γ£ô it returns only the given patient's rejected follow-up requests                                    0.03s  
+  Γ£ô it excludes follow-up requests that are not rejected with ('pending')                              0.03s  
+  Γ£ô it excludes follow-up requests that are not rejected with ('forwarded')                            0.03s  
+  Γ£ô it excludes follow-up requests that are not rejected with ('approved')                             0.03s  
+  Γ£ô it excludes follow-up requests that are not rejected with ('cancelled')                            0.03s  
+  Γ£ô it eliminates rejected follow-ups for a non-rejected status filter with ('completed')              0.03s  
+  Γ£ô it eliminates rejected follow-ups for a non-rejected status filter with ('cancelled')              0.03s  
+  Γ£ô it keeps rejected follow-ups when the status filter is rejected or all with ('rejected')           0.03s  
+  Γ£ô it keeps rejected follow-ups when the status filter is rejected or all with ('all')                0.03s  
+  Γ£ô it eliminates rejected follow-ups when consultation_type is general                                0.03s  
+  Γ£ô it applies no clause at all for consultation_type follow_up on rejected follow-ups                 0.03s  
+  Γ£ô it filters rejected follow-ups on updated_at rather than submitted_at                              0.03s  
+  Γ£ô it eager-loads consultation.request on rejected follow-ups                                         0.03s  
+  Γ£ô it scopes physician results to the given physician id only                                         0.03s  
+  Γ£ô it applies each physician date filter window on submitted_at with dataset "today includes today"   0.04s  
+  Γ£ô it applies each physician date filter window on submitted_at with dataset "today excludes yesterdΓÇª 0.03s  
+  Γ£ô it applies each physician date filter window on submitted_at with dataset "last_7_days includes dΓÇª 0.03s  
+  Γ£ô it applies each physician date filter window on submitted_at with dataset "last_7_days excludes dΓÇª 0.03s  
+  Γ£ô it applies each physician date filter window on submitted_at with dataset "last_30_days includesΓÇª  0.03s  
+  Γ£ô it applies each physician date filter window on submitted_at with dataset "last_30_days excludesΓÇª  0.03s  
+  Γ£ô it applies each physician date filter window on submitted_at with dataset "all includes very old"  0.03s  
+  Γ£ô it applies the physician status and type filters                                                   0.03s  
+  Γ£ô it searches physician results by patient or nurse name with ('Mario')                              0.03s  
+  Γ£ô it searches physician results by patient or nurse name with ('Santos')                             0.03s  
+  Γ£ô it searches physician results by patient or nurse name with ('Nina')                               0.03s  
+  Γ£ô it searches physician results by patient or nurse name with ('Lopez')                              0.03s  
+  Γ£ô it treats an empty or missing search as no search clause with dataset "empty string"               0.03s  
+  Γ£ô it treats an empty or missing search as no search clause with dataset "key absent"                 0.03s  
+  Γ£ô it orders physician results by updated_at descending, not submitted_at                             0.03s  
+  Γ£ô it eager-loads patient, nurse and consultationSession for the physician query                      0.03s  
+  Γ£ô it returns a Builder so a caller can stream instead of materializing                               0.02s  
+  Γ£ô it never lets a patient id retrieve consultations owned by another patient                         0.03s  
+  Γ£ô it never lets a physician id retrieve consultations assigned to another physician                  0.03s  
+  Γ£ô it does not let the patient query see consultations merely assigned to that user as physician      0.04s  
+  Γ£ô it scopes nurse results to the given nurse id only, via assigned_nurse_id                          0.03s  
+  Γ£ô it returns an empty collection for a nurse with no history                                         0.03s  
+  Γ£ô it includes a nurse consultation whose request_status is completed                                 0.03s  
+  Γ£ô it includes a nurse consultation that is active but whose session is completed                     0.03s  
+  Γ£ô it excludes pending, reviewed, and scheduled nurse consultations with ('pending')                  0.03s  
+  Γ£ô it excludes pending, reviewed, and scheduled nurse consultations with ('reviewed')                 0.03s  
+  Γ£ô it excludes pending, reviewed, and scheduled nurse consultations with ('scheduled')                0.03s  
+  Γ£ô it applies the nurse status filter for completed, cancelled, and rejected with ('completed')       0.03s  
+  Γ£ô it applies the nurse status filter for completed, cancelled, and rejected with ('cancelled')       0.03s  
+  Γ£ô it applies the nurse status filter for completed, cancelled, and rejected with ('rejected')        0.03s  
+  Γ£ô it falls back to all nurse history for an unrecognized status value                                0.03s  
+  Γ£ô it applies the nurse consultation_type filter, including inherited follow-ups with dataset "folloΓÇª 0.03s  
+  Γ£ô it applies the nurse consultation_type filter, including inherited follow-ups with dataset "generΓÇª 0.03s  
+  Γ£ô it applies each nurse date filter window on submitted_at with dataset "today includes today"       0.03s  
+  Γ£ô it applies each nurse date filter window on submitted_at with dataset "today excludes yesterday"   0.03s  
+  Γ£ô it applies each nurse date filter window on submitted_at with dataset "last_7_days includes day 6ΓÇª 0.03s  
+  Γ£ô it applies each nurse date filter window on submitted_at with dataset "last_7_days excludes day 8ΓÇª 0.03s  
+  Γ£ô it applies each nurse date filter window on submitted_at with dataset "last_30_days includes dayΓÇª  0.03s  
+  Γ£ô it applies each nurse date filter window on submitted_at with dataset "last_30_days excludes dayΓÇª  0.04s  
+  Γ£ô it applies each nurse date filter window on submitted_at with dataset "all includes very old"      0.03s  
+  Γ£ô it searches nurse results by patient name with ('Mario')                                           0.03s  
+  Γ£ô it searches nurse results by patient name with ('Santos')                                          0.03s  
+  Γ£ô it searches nurse results by physician name, not nurse name with ('Pedro')                         0.03s  
+  Γ£ô it searches nurse results by physician name, not nurse name with ('Reyes')                         0.03s  
+  Γ£ô it does not match nurse results by an unrelated user's name                                        0.03s  
+  Γ£ô it orders nurse results by updated_at descending, not submitted_at                                 0.03s  
+  Γ£ô it includes a follow-up consultation that inherited assigned_nurse_id from its parent              0.03s  
+  Γ£ô it eager-loads patient, physician and consultationSession for the nurse query                      0.03s  
+  Γ£ô it never lets a nurse id retrieve consultations assigned to another nurse                          0.03s  
+  Γ£ô it still searches physician results by patient or nurse name after the $relations parameter was aΓÇª 0.03s  
+  Γ£ô it still searches physician results by patient or nurse name after the $relations parameter was aΓÇª 0.03s  
+  Γ£ô it still searches physician results by patient or nurse name after the $relations parameter was aΓÇª 0.03s  
+  Γ£ô it still searches physician results by patient or nurse name after the $relations parameter was aΓÇª 0.03s  
+
+   PASS  Tests\Feature\Export\CsvDownloadTest
+  Γ£ô it generates a normal CSV with a header row and data rows                                          0.11s  
+  Γ£ô it prefixes the output with a UTF-8 BOM                                                            0.02s  
+  Γ£ô it round-trips a cell containing a comma                                                           0.02s  
+  Γ£ô it round-trips a cell containing double quotes                                                     0.02s  
+  Γ£ô it round-trips a cell containing an embedded newline                                               0.03s  
+  Γ£ô it round-trips arbitrary UTF-8 characters unchanged                                                0.02s  
+  Γ£ô it prefixes a cell beginning with each dangerous formula-injection character with a single quoteΓÇª  0.02s  
+  Γ£ô it prefixes a cell beginning with each dangerous formula-injection character with a single quoteΓÇª  0.02s  
+  Γ£ô it prefixes a cell beginning with each dangerous formula-injection character with a single quoteΓÇª  0.02s  
+  Γ£ô it prefixes a cell beginning with each dangerous formula-injection character with a single quoteΓÇª  0.02s  
+  Γ£ô it prefixes a cell beginning with each dangerous formula-injection character with a single quoteΓÇª  0.02s  
+  Γ£ô it prefixes a cell beginning with each dangerous formula-injection character with a single quoteΓÇª  0.02s  
+  Γ£ô it leaves a cell beginning with ordinary text unchanged                                            0.02s  
+  Γ£ô it does not guard a numeric-looking negative value beyond the leading quote                        0.02s  
+  Γ£ô it writes multiple rows in the given order                                                         0.02s  
+  Γ£ô it handles an empty row set by producing only the header                                           0.02s  
+  Γ£ô it handles no header and no rows without error                                                     0.03s  
+  Γ£ô it does not break surrounding rows when one row in the middle is empty                             0.03s  
+  Γ£ô it sends no-store cache-prevention headers                                                         0.02s  
+  Γ£ô it sends a CSV content type                                                                        0.02s  
+  Γ£ô it uses the caller-supplied filename in the Content-Disposition header without touching request iΓÇª 0.02s  
+
+   PASS  Tests\Feature\Export\DashboardExportTest
+  Γ£ô it lets a nurse export their own dashboard as CSV                                                  0.05s  
+  Γ£ô it refuses a physician hitting the nurse export route                                              0.03s  
+  Γ£ô it refuses a nurse exporting another nurse's dashboard                                             0.03s  
+  Γ£ô it matches the nurse export operational metrics to what DashboardAnalyticsService returns          0.04s  
+  Γ£ô it lets a physician export their own dashboard as CSV                                              0.03s  
+  Γ£ô it refuses another physician's route parameter                                                     0.03s  
+  Γ£ô it refuses a nurse hitting the physician export route                                              0.03s  
+  Γ£ô it exports the physician completion_rate null as an em dash, never as 0                            0.04s  
+  Γ£ô it exports a numeric physician completion_rate with a percent sign, matching the service value     0.04s  
+  Γ£ô it uses the same DateRange default the physician dashboard uses (this_month), not the nurse defauΓÇª 0.03s  
+  Γ£ô it honors range/start/end query parameters exactly as the physician dashboard does                 0.03s  
+  Γ£ô it lets an admin export the system-wide dashboard as CSV                                           0.03s  
+  Γ£ô it refuses a non-admin hitting the admin export route                                              0.03s  
+  Γ£ô it includes admin symptom analytics with suppressed_terms_count in the export                      0.03s  
+  Γ£ô it includes admin standardized symptom rows matching the service output                            0.03s  
+  Γ£ô it explicitly labels the operational section as current-state, not date-filtered                   0.03s  
+  Γ£ô it labels the period section with the resolved date range                                          0.03s  
+  Γ£ô it flattens the volume-over-time chart into Date/Requests rows matching the service series         0.03s  
+  Γ£ô it produces a well-formed CSV with no server error when a dashboard has no data at all             0.03s  
+  Γ£ô it rejects an unsupported export format explicitly rather than silently falling back               0.68s  
+  Γ£ô it accepts an explicit format=csv the same as the default                                          0.03s  
+  Γ£ô it responds with a CSV content type                                                                0.03s  
+  Γ£ô it prefixes the export body with a UTF-8 BOM, inherited from CsvDownload                           0.03s  
+  Γ£ô it neutralizes a formula-injection attempt in a custom symptom name, inherited from CsvDownload    0.04s  
+  Γ£ô it generates the filename server-side rather than from request input                               0.03s  
+  Γ£ô it does not leak another nurse's unclaimed-queue-unrelated personal counts into this nurse's expoΓÇª 0.03s  
+  Γ£ô it does not leak another physician's consultations into this physician's export                    0.03s  
+  Γ£ô it includes the authenticated nurse's canonical name as Generated By in the CSV                    0.03s  
+  Γ£ô it includes the authenticated physician's canonical name as Generated By in the CSV                0.03s  
+  Γ£ô it includes the authenticated admin's canonical name as Generated By in the CSV                    0.03s  
+  Γ£ô it ignores a forged generated_by query parameter entirely                                          0.03s  
+  Γ£ô it does not change existing dashboard CSV metadata rows or their values                            0.03s  
+  Γ£ô it uses the "Role Full-Name Timeline Report" CSV filename convention for a nurse                   0.04s  
+  Γ£ô it uses the "Role Full-Name Timeline Report" CSV filename convention for a physician               0.03s  
+  Γ£ô it uses the "Role Full-Name Timeline Report" CSV filename convention for an admin                  0.03s  
+  Γ£ô it produces a readable, filesystem-safe filename for a custom date range                           0.03s  
+  Γ£ô it uses a human-readable role, not a raw internal value, in the filename                           0.03s  
+  Γ£ô it sets the CSV report title (first row) to match the filename convention                          0.03s  
+  Γ£ô it cannot have its filename identity manipulated by forged role/name query parameters              0.03s  
+
+   PASS  Tests\Feature\Export\DashboardPdfExportTest
+  Γ£ô it returns 200 for a nurse PDF export                                                              0.43s  
+  Γ£ô it returns 200 for a physician PDF export                                                          0.37s  
+  Γ£ô it returns 200 for an admin PDF export                                                             0.45s  
+  Γ£ô it responds with an application/pdf content type                                                   0.39s  
+  Γ£ô it returns a body beginning with the PDF magic bytes                                               0.43s  
+  Γ£ô it sends no-store cache-prevention headers on the PDF response                                     0.40s  
+  Γ£ô it names the PDF file server-side and never from request input                                     0.38s  
+  Γ£ô it produces a valid PDF when there is no analytics data at all                                     0.44s  
+  Γ£ô it produces a valid PDF for an admin with symptom data present                                     0.45s  
+  Γ£ô it refuses a nurse requesting another nurse's PDF export                                           0.03s  
+  Γ£ô it refuses a physician requesting another physician's PDF export                                   0.03s  
+  Γ£ô it refuses a physician hitting the nurse PDF export route                                          0.03s  
+  Γ£ô it refuses a nurse hitting the physician PDF export route                                          0.03s  
+  Γ£ô it refuses a non-admin hitting the admin PDF export route                                          0.03s  
+  Γ£ô it refuses a patient hitting any dashboard PDF export route                                        0.03s  
+  Γ£ô it still defaults to CSV when format is omitted                                                    0.04s  
+  Γ£ô it still returns CSV for an explicit format=csv                                                    0.03s  
+  Γ£ô it still rejects an unsupported format with 422                                                    0.66s  
+  Γ£ô it passes the exact DashboardExportRows sections to the PDF view rather than rebuilding analytics  0.04s  
+  Γ£ô it renders the PDF as A4 portrait                                                                  0.03s  
+  Γ£ô it honors range/start/end on the PDF path exactly as the CSV path does                             0.04s  
+  Γ£ô it uses the physician this_month default on the PDF path, not the nurse default                    0.03s  
+  Γ£ô it renders every section returned by DashboardExportRows without silently omitting any             0.04s  
+  Γ£ô it keeps the Not Date-Filtered wording visible in the operational section                          0.03s  
+  Γ£ô it renders a null completion rate as an em dash and never as zero                                  0.04s  
+  Γ£ô it renders a null custom symptom percentage as an em dash and never as zero                        0.04s  
+  Γ£ô it includes suppressed_terms_count in the admin PDF content                                        0.04s  
+  Γ£ô it never exposes a suppressed symptom term in the admin PDF content                                0.04s  
+  Γ£ô it surfaces a custom term only once it clears the k=3 threshold                                    0.04s  
+  Γ£ô it escapes a symptom name containing HTML rather than injecting markup into the PDF view           0.05s  
+  Γ£ô it renders a chart section as a table of the same labels and values the service produced           0.03s  
+  Γ£ô it contains no Tailwind, Alpine, JavaScript, flexbox or grid in the rendered PDF view              0.06s  
+  Γ£ô it renders Generated By with the authenticated nurse's canonical name in the PDF                   0.03s  
+  Γ£ô it carries the real authenticated user's name into the PDF via the actual HTTP export endpoint     0.03s  
+  Γ£ô it ignores a forged generated_by query parameter on the PDF export endpoint                        0.03s  
+  Γ£ô it does not change existing dashboard PDF metadata rows or their values                            0.03s  
+  Γ£ô it uses the "Role Full-Name Timeline Report" PDF filename convention for a physician               0.43s  
+  Γ£ô it produces a readable, filesystem-safe PDF filename for a custom date range                       0.42s  
+  Γ£ô it uses the identical identity/timeline convention for CSV and PDF filenames                       0.38s  
+  Γ£ô it sets the visible PDF report title to match the filename convention                              0.03s  
+  Γ£ô it cannot have its PDF filename identity manipulated by forged role/name query parameters          0.39s  
+
+   PASS  Tests\Feature\FollowUpInFlightGateTest
+  Γ£ô it reports in-flight for a pending or forwarded follow-up request with ('pending')                 0.06s  
+  Γ£ô it reports in-flight for a pending or forwarded follow-up request with ('forwarded')               0.03s  
+  Γ£ô it reports not in-flight once the follow-up request is approved, rejected, or cancelled with ('apΓÇª 0.03s  
+  Γ£ô it reports not in-flight once the follow-up request is approved, rejected, or cancelled with ('reΓÇª 0.03s  
+  Γ£ô it reports not in-flight once the follow-up request is approved, rejected, or cancelled with ('caΓÇª 0.03s  
+  Γ£ô it reports in-flight for a follow-up consultation that has not concluded with ('pending')          0.04s  
+  Γ£ô it reports in-flight for a follow-up consultation that has not concluded with ('reviewed')         0.03s  
+  Γ£ô it reports in-flight for a follow-up consultation that has not concluded with ('scheduled')        0.03s  
+  Γ£ô it reports in-flight for a follow-up consultation that has not concluded with ('active')           0.03s  
+  Γ£ô it reports not in-flight once the follow-up consultation has concluded with ('completed')          0.03s  
+  Γ£ô it reports not in-flight once the follow-up consultation has concluded with ('rejected')           0.03s  
+  Γ£ô it reports not in-flight once the follow-up consultation has concluded with ('cancelled')          0.03s  
+  Γ£ô it never blocks a different patient with no follow-up of their own                                 0.03s  
+  Γ£ô it refuses a new consultation request while a follow-up request is pending                         0.03s  
+  Γ£ô it still refuses a new consultation request while a follow-up consultation is active, via the preΓÇª 0.03s  
+  Γ£ô it still lets a patient submit a new consultation once their follow-up has concluded               0.04s  
+  Γ£ô it redirects away from the new-consultation form while a follow-up is in flight                    0.03s  
+  Γ£ô it refuses a new follow-up request on a different consultation while one is already in flight      0.03s  
+  Γ£ô it refuses a new follow-up request while an unrelated follow-up consultation is active             0.03s  
+  Γ£ô it still lets a patient ask for a follow-up when they have none in flight                          0.03s  
+
+   PASS  Tests\Feature\FollowUpRequestTest
+  Γ£ô it shows a physician initiated follow-up as a single consultation card naming the physician        0.07s  
+  Γ£ô it prefers scheduled physician follow-up data over completed follow-up data on the patient dashboΓÇª 0.06s  
+  Γ£ô it hides the consultation card when the physician follow-up consultation is completed              0.05s  
+  Γ£ô it does not label a patient initiated follow-up as arranged by the physician                       0.03s  
+  Γ£ô it hides the follow-up status card on patient dashboard when latest follow-up request is rejected  0.05s  
+  Γ£ô it lets a patient request a follow-up for a completed consultation within the allowed window       0.03s  
+  Γ£ô it lets a patient cancel a follow-up request when it is pending or forwarded but not after approvΓÇª 0.04s  
+  Γ£ô it lets a physician directly schedule a follow-up consultation with decision notes and no nurse sΓÇª 0.06s  
+  Γ£ô it rejects approval without a mode and leaves the follow-up request forwarded                      0.04s  
+  Γ£ô it lets a physician approve a forwarded follow-up request with immediate mode and creates an actiΓÇª 0.05s  
+  Γ£ô it lets a physician approve a forwarded follow-up request with scheduled mode and creates a schedΓÇª 0.05s  
+  Γ£ô it rejects an invalid approval mode and leaves the follow-up request forwarded                     0.03s  
+  Γ£ô it does not create a consultation when a physician rejects a forwarded follow-up request           0.03s  
+  Γ£ô it prevents a second approval from creating a duplicate follow-up consultation                     0.04s  
+  Γ£ô it links the follow-up request to the created follow-up consultation session and the parent sessiΓÇª 0.04s  
+  Γ£ô it shows rejected follow-up request decision notes and rejected consultation reason in patient coΓÇª 0.05s  
+  Γ£ô it filters patient consultation history by status and consultation type                            0.05s  
+  Γ£ô it filters physician consultation history and searches by patient or nurse name                    0.06s  
+  Γ£ô it returns filtered physician consultation history HTML payload for ajax live search               0.04s  
+  Γ£ô it hides schedule follow-up action for general consultations that already have a follow-up         0.07s  
+
+   PASS  Tests\Feature\GuestEndpointThrottleTest
+  Γ£ô it throttles password reset requests                                                               1.32s  
+  Γ£ô it throttles reset-password submissions                                                            1.31s  
+  Γ£ô it throttles registration, but leaves room for a shared campus IP                                  0.07s  
+  Γ£ô it lets a normal single registration through untouched                                             0.05s  
+  Γ£ô it lets a normal password reset request through untouched                                          0.25s  
+  Γ£ô it leaves the existing login limiter alone                                                         1.08s  
+
+   PASS  Tests\Feature\JitsiConfigTest
+  Γ£ô it exposes the expected jitsi configuration keys                                                   0.04s  
+  Γ£ô it configures a jwt lifetime long enough to outlast a consultation                                 0.03s  
+  Γ£ô it resolves the JaaS credentials as strings                                                        0.03s  
+  Γ£ô it parses the configured private key into a real PEM block                                         0.03s  
+  Γ£ô it resolves a JaaS app id and api key id when credentials are configured                           0.03s  
+
+   PASS  Tests\Feature\JitsiServiceTest
+  Γ£ô it signs the token with RS256 and declares it in the header                                        0.21s  
+  Γ£ô it produces a signature that verifies against the matching public key                              0.04s  
+  Γ£ô it uses the configured api key id verbatim as the kid                                              0.03s  
+  Γ£ô it sets aud to jitsi                                                                               0.03s  
+  Γ£ô it sets iss to chat                                                                                0.03s  
+  Γ£ô it sets sub to the configured app id                                                               0.03s  
+  Γ£ô it puts the bare room name in the room claim, never the iframe form                                0.03s  
+  Γ£ô it prefixes only the iframe room identifier with the app id                                        0.03s  
+  Γ£ô it sets exp from the configured ttl and backdates nbf for clock skew                               0.03s  
+  Γ£ô it marks the physician as moderator and the patient as not                                         0.03s  
+  Γ£ô it carries only a display name and moderator flag in the user context                              0.03s  
+  Γ£ô it omits the features block entirely                                                               0.03s  
+  Γ£ô it generates room names that cannot carry identifying information                                  0.03s  
+  Γ£ô it generates a different room name every time                                                      0.03s  
+  Γ£ô it never leaks the private key into the token or any client-facing value                           0.04s  
+  Γ£ô it writes nothing to the log while issuing a token                                                 0.11s  
+  Γ£ô it fails loudly without naming the value when a credential is missing                              0.03s  
+  Γ£ô it signs with a valid key that has a blank line after the PEM header                               0.03s  
+  Γ£ô it rejects an unparseable private key without echoing it                                           0.03s  
+
+   PASS  Tests\Feature\Mail\SendGridApiTransportTest
+  Γ£ô it posts to the SendGrid v3 endpoint with a bearer token and the right payload shape               0.89s  
+  Γ£ô cc, bcc, and reply-to are included when set                                                        0.02s  
+  Γ£ô an attachment is base64-encoded with its filename and content type                                 0.23s  
+  Γ£ô a non-2xx SendGrid response is surfaced as a transport exception, not silently swallowed           0.07s  
+  Γ£ô the transport is registered as the "sendgrid" mailer and resolves without error                    0.22s  
+
+   PASS  Tests\Feature\MedicalFileStorageTest
+  Γ£ô it uploads with authenticated delivery, never the default public type                              0.06s  
+  Γ£ô it stores a reference rather than any URL                                                          0.04s  
+  Γ£ô it encodes a raw asset, whose public_id carries the extension and has no format                    0.03s  
+  Γ£ô it falls back to the private disk when cloudinary throws, never the public one                     0.03s  
+  Γ£ô it treats a response with no public_id as a failed upload                                          0.04s  
+  Γ£ô it derives the same attachment key from every reference form with ('cloudinary:image:png:telemed_ΓÇª 0.03s  
+  Γ£ô it derives the same attachment key from every reference form with ('cloudinary:raw::message_attacΓÇª 0.02s  
+  Γ£ô it derives the same attachment key from every reference form with ('consultation-attachments/5/ghΓÇª 0.02s  
+  Γ£ô it derives the same attachment key from every reference form with ('https://res.cloudinary.com/deΓÇª 0.02s  
+  Γ£ô it answers a cloudinary reference with a signed, expiring url and never a bare delivery url        0.02s  
+  Γ£ô it serves a private-disk reference as a stream, producing no url at all                            0.03s  
+  Γ£ô it serves a legacy /storage path through the application instead of redirecting to it              0.04s  
+  Γ£ô it still redirects a legacy public cloudinary url, which is already exposed                        0.03s  
+  Γ£ô it deletes a private-disk file but leaves remote references alone                                  0.04s  
+
+   PASS  Tests\Feature\MobileBottomNavigationTest
+  Γ£ô physician mobile bottom nav links to physician routes, not the patient-only ones                   0.08s  
+  Γ£ô physician mobile bottom nav has full parity with the desktop sidebar                               0.06s  
+  Γ£ô patient mobile bottom nav is unchanged                                                             0.06s  
+  Γ£ô patient has no floating action button without a running consultation                               0.05s  
+  Γ£ô patient floating action button links to the running consultation messaging page                    0.05s  
+  Γ£ô patient floating action button disappears once the consultation completes                          0.05s  
+  Γ£ô nurse mobile bottom nav has full parity with the desktop sidebar                                   0.05s  
+  Γ£ô admin mobile bottom nav links to user management, not the patient-only routes                      0.06s  
+
+   PASS  Tests\Feature\MobileNavNotificationBadgeTest
+  Γ£ô it gives every role a Dashboard nav icon with the notification badge enabled                       0.03s  
+  Γ£ô it does not add the badge to any other mobile-nav destination                                      0.02s  
+  Γ£ô it renders no badge markup at all when notification-badge is not passed                            0.03s  
+  Γ£ô it renders the badge bound to the shared Alpine store when enabled, with a 99+ cap and an accessiΓÇª 0.03s  
+  Γ£ô it registers the shared notifications store before Alpine starts                                   0.04s  
+  Γ£ô it writes every unread-count change into the shared store, not just the header bell's own state    0.02s  
+  Γ£ô it still scopes the unread count to the authenticated user only, unchanged by this phase           0.03s  
+
+   PASS  Tests\Feature\MobileWorkflowTableCardsTest
+  Γ£ô it renders both a mobile card and a desktop table for the nurse follow-up queue                    0.07s  
+  Γ£ô it renders both a mobile card and a desktop table for admin user management                        0.04s  
+  Γ£ô it gives the physician forwarded follow-up queue a mobile card alongside its desktop table         0.02s  
+  Γ£ô it gives the physician scheduled-consultation queues a mobile card alongside their desktop tables  0.02s  
+  Γ£ô it gives both role consultation-history partials a mobile card alongside their desktop table       0.02s  
+
+   PASS  Tests\Feature\NewConsultationXDataAttributeIntegrityTest
+  Γ£ô it never contains a literal double-quote inside the x-data HTML attribute                          0.03s  
+
+   PASS  Tests\Feature\NotificationDataPrivacyTest
+  Γ£ô it does not put clinical fields into the consultation-completed notification data                  0.05s  
+  Γ£ô it does not put clinical fields into the consultation-scheduled notification data                  0.05s  
+
+   PASS  Tests\Feature\NotificationDeepLinkAuthorizationTest
+  Γ£ô it refuses a patient the consultation details page for a consultation that is not theirs           0.03s  
+  Γ£ô it refuses a nurse or physician the consultation details page even though they may be assigned     0.05s  
+  Γ£ô it refuses an unrelated physician the messaging page for a consultation session that is not theirΓÇª 0.05s  
+  Γ£ô it refuses a nurse the messaging page even for a consultation they triaged                         0.05s  
+
+   PASS  Tests\Feature\NotificationEmailTest
+  Γ£ô it emails the patient when a consultation is scheduled                                             0.04s  
+  Γ£ô it emails the patient a different subject when a consultation is rescheduled                       0.05s  
+  Γ£ô it emails the patient when a consultation is completed                                             0.04s  
+  Γ£ô it emails the patient when the physician approves a follow-up request onto a slot                  0.04s  
+  Γ£ô it does not email a follow-up-scheduled notice for an immediate follow-up approval                 0.03s  
+  Γ£ô it emails the patient when a physician directly creates a scheduled follow-up                      0.04s  
+  Γ£ô it does not email anyone when a consultation is assigned to a physician                            0.04s  
+
+   PASS  Tests\Feature\NotificationPanelMobilePositioningTest
+  Γ£ô it anchors the notification panel to the viewport on mobile instead of its trigger                 0.03s  
+
+   PASS  Tests\Feature\NotificationTest
+  Γ£ô it creates a notification for the correct user with type, title, and message                       0.03s  
+  Γ£ô it stores the data JSON correctly and casts it back to an array                                    0.03s  
+  Γ£ô it rejects invalid notification types                                                              0.03s  
+  Γ£ô it prevents duplicate notifications for the same event and entity                                  0.03s  
+  Γ£ô it sends notifications to all users of a role                                                      0.03s  
+  Γ£ô it returns only the authenticated users notifications                                              0.03s  
+  Γ£ô it ignores user_id query parameter and always uses the authenticated user                          0.03s  
+  Γ£ô it does not allow a user to mark another users notification as read                                0.03s  
+  Γ£ô it returns unread count for the authenticated user                                                 0.03s  
+  Γ£ô it marks a single notification as read                                                             0.03s  
+  Γ£ô it marks all notifications as read for the authenticated user only                                 0.03s  
+  Γ£ô it renders the all-notifications page with only the authenticated users notifications              0.05s  
+  Γ£ô it requires authentication to view the all-notifications page                                      0.03s  
+  Γ£ô it filters the notifications index to unread only when requested                                   0.03s  
+  Γ£ô it filters the notifications index by date range                                                   0.03s  
+  Γ£ô it notifies nurses when a patient submits a consultation                                           0.03s  
+  Γ£ô it notifies physicians when a consultation is approved by a nurse                                  0.03s  
+  Γ£ô it notifies the patient when a consultation is scheduled                                           0.05s  
+  Γ£ô it notifies the physician when a patient sends a message                                           0.04s  
+  Γ£ô it notifies nurses when a patient submits a follow-up request                                      0.03s  
+  Γ£ô it notifies the patient when a physician approves a follow-up request                              0.04s  
+
+   PASS  Tests\Feature\NurseConsultationInboxTableTest
+  Γ£ô it does not show a Symptoms column on the pending table but keeps Severity, Status, and SubmittedΓÇª 0.08s  
+  Γ£ô it does not show a Symptoms column on the assigned-to-me table but keeps Priority                  0.05s  
+  Γ£ô it renders the assigned-to-other-nurses table with the assigned nurse name                         0.05s  
+  Γ£ô it shows the empty state when no pending requests exist                                            0.05s  
+  Γ£ô it reports the current pending count via the refresh endpoint the auto-refresh poll uses           0.03s  
+  Γ£ô it refuses another nurse's route parameter on the refresh endpoint                                 0.03s  
+  Γ£ô it marks an online patient with a visible dot and an accessible label on the pending table         0.05s  
+  Γ£ô it marks a patient last seen over 2 minutes ago as offline, not online                             0.06s  
+  Γ£ô it renders an attachment as a thumbnail button rather than a target="_blank" link                  0.05s  
+
+   PASS  Tests\Feature\NurseDashboardQueueClearTest
+  Γ£ô it does not claim the queue is clear while a follow-up request awaits triage                       0.07s  
+  Γ£ô it still claims the queue is clear when there is genuinely no nurse work waiting                   0.05s  
+  Γ£ô it does not claim the queue is clear while an unclaimed pending request exists                     0.06s  
+
+   PASS  Tests\Feature\NursePriorityApprovalDialogTest
+  Γ£ô it never pre-selects a priority level in the approve dialog                                        0.03s  
+  Γ£ô it rejects approving a consultation with no priority level                                         0.03s  
+
+   PASS  Tests\Feature\PatientConsultationStatusLabelTest
+  Γ£ô it labels a completed consultation as Completed, not Active                                        0.05s  
+  Γ£ô it labels an active consultation as Active                                                         0.04s  
+  Γ£ô it labels a rejected consultation as Rejected, not Active                                          0.04s  
+  Γ£ô it still labels a follow-up consultation by type regardless of status                              0.05s  
+
+   PASS  Tests\Feature\PatientDashboardConsultationEyebrowTest
+  Γ£ô it embeds the real status label for a scheduled consultation, not a hard-coded Active eyebrow      0.05s  
+
+   PASS  Tests\Feature\PatientDashboardConsultationPayloadTest
+  Γ£ô it embeds the same consultation payload the dashboard poll returns with dataset "pending, no sessΓÇª 0.05s  
+  Γ£ô it embeds the same consultation payload the dashboard poll returns with dataset "scheduled"        0.06s  
+  Γ£ô it embeds the same consultation payload the dashboard poll returns with dataset "active"           0.05s  
+
+   PASS  Tests\Feature\PatientDashboardInformationArchitectureTest
+  Γ£ô it puts the patient's own situation before general service information in the page                 0.05s  
+  Γ£ô it shows a clear next action with no dead end when the patient has no consultation in progress     0.05s  
+  Γ£ô it links to the consultation history page from the dashboard                                       0.05s  
+
+   PASS  Tests\Feature\PatientDashboardTamEvaluationTest
+  Γ£ô it shows the patient a TAM evaluation card for a completed consultation                            0.07s  
+  Γ£ô it does not show the TAM evaluation card for a patient with no consultations                       0.05s  
+  Γ£ô it does not show the TAM evaluation card while the patient only has an active consultation         0.05s  
+  Γ£ô it does not give the physician dashboard a patient TAM evaluation card                             0.06s  
+  Γ£ô it does not give the nurse dashboard a patient TAM evaluation card                                 0.06s  
+  Γ£ô it does not give the admin dashboard a patient TAM evaluation card                                 0.06s  
+  Γ£ô it shares the evaluation-handled localStorage key format with the messaging page rather than a glΓÇª 0.05s  
+
+   PASS  Tests\Feature\PatientStatusMeaningDisplayTest
+  Γ£ô it embeds the status meaning sentence in the dashboard payload                                     0.05s  
+  Γ£ô it shows the status meaning sentence on the consultation details page                              0.04s  
+
+   PASS  Tests\Feature\Phase5ButtonMigrationTest
+  Γ£ô it migrates the scheduled-consultation Start/Reschedule and schedule-builder buttons without losiΓÇª 0.03s  
+  Γ£ô it migrates the physician consultation-history View record/Schedule Follow-up buttons, preservingΓÇª 0.02s  
+  Γ£ô it migrates the patient consultation-details action buttons, preserving routes and the cancel hanΓÇª 0.02s  
+  Γ£ô it leaves the icon-only attachment-thumbnail and modal-close buttons, and the Alpine-dynamic-hrefΓÇª 0.03s  
+
+   PASS  Tests\Feature\Phase6BreezeMigrationTest
+  Γ£ô it migrates every Breeze x-primary-button auth page onto x-button-primary with an explicit submitΓÇª 0.03s  
+  Γ£ô it leaves the verify-email Log Out control as plain text, matching every other Log Out in the app  0.02s  
+  Γ£ô it leaves the login/register page nav links (their own emerald color scheme) unmigrated            0.02s  
+  Γ£ô it has zero remaining references to any Breeze button component anywhere in the app                0.37s  
+
+   PASS  Tests\Feature\Phase6ButtonAuditTest
+  Γ£ô it migrates the shared dash.filter-bar Apply buttons                                               0.03s  
+  Γ£ô it migrates the duplicated Apply/Reset consultation-history filter across all three roles          0.02s  
+  Γ£ô it migrates admin create/edit user form actions, preserving their routes                           0.02s  
+  Γ£ô it migrates the two profile forms without losing their submit type                                 0.02s  
+  Γ£ô it migrates the patient follow-up list actions, preserving the request-follow-up handler and dataΓÇª 0.02s  
+  Γ£ô it migrates the patient consultation-history New Consultation CTA                                  0.02s  
+  Γ£ô it unifies the nurse consultation-inbox Review buttons onto one primary color and preserves the oΓÇª 0.03s  
+  Γ£ô it migrates the nurse consultation-inbox modal footer to secondary/danger/primary, preserving theΓÇª 0.02s  
+  Γ£ô it leaves the physician consultation-inbox amber Claim / disabled Start cluster and the Alpine-dyΓÇª 0.02s  
+
+   PASS  Tests\Feature\PhysicianActiveConsultationTableTest
+  Γ£ô it drops the consultation type column from the active consultations table                          0.08s  
+  Γ£ô it caps the symptoms cell at 3 chips and shows a dynamic +N more indicator                         0.06s  
+  Γ£ô it shows no overflow indicator when there are 3 or fewer symptoms                                  0.05s  
+  Γ£ô it drops the assigned nurse column and formats the submitted date like the consultation inbox      0.05s  
+  Γ£ô it embeds StatusBadge tokens, additional information, and routed attachment URLs for the modal     0.06s  
+  Γ£ô it marks a follow-up consultation in the active consultations list                                 0.06s  
+  Γ£ô it leaves an initial consultation unmarked in the active consultations list                        0.06s  
+
+   PASS  Tests\Feature\PhysicianAttachmentAccessTest
+  Γ£ô it lets a physician open an attachment on an unclaimed request in the shared triage pool           0.04s  
+  Γ£ô it lets a physician open an attachment on a request assigned to them                               0.03s  
+  Γ£ô it blocks a physician from a request that has left the pool and belongs to someone else            0.06s  
+  Γ£ô it still lets any nurse open an attachment, unchanged                                              0.04s  
+  Γ£ô it lets the owning patient open their own attachment                                               0.04s  
+  Γ£ô it blocks a patient from another patient's attachment                                              0.04s  
+  Γ£ô it blocks a guest outright                                                                         0.04s  
+
+   PASS  Tests\Feature\PhysicianAvailabilityServiceTest
+  Γ£ô it opens an intake session for a physician                                                         0.04s  
+  Γ£ô it reuses the same session when a physician opens intake twice                                     0.03s  
+  Γ£ô it never leaves a physician with two open sessions across repeated opens                           0.03s  
+  Γ£ô it refreshes last_seen_at when reopening an already open session                                   0.03s  
+  Γ£ô it lets separate physicians hold their own open sessions at once                                   0.03s  
+  Γ£ô it refuses to open intake for a user who is not a physician                                        0.03s  
+  Γ£ô it opens intake as overtime for a physician with no recurring schedule                             0.03s  
+  Γ£ô it opens intake as scheduled inside an active schedule window                                      0.04s  
+  Γ£ô it opens intake as overtime outside the schedule window                                            0.03s  
+  Γ£ô it includes the start of a window and excludes its end with dataset "start is inside"              0.03s  
+  Γ£ô it includes the start of a window and excludes its end with dataset "a second after start"         0.03s  
+  Γ£ô it includes the start of a window and excludes its end with dataset "just before the end"          0.03s  
+  Γ£ô it includes the start of a window and excludes its end with dataset "the end itself is outside"    0.03s  
+  Γ£ô it includes the start of a window and excludes its end with dataset "after the end"                0.03s  
+  Γ£ô it includes the start of a window and excludes its end with dataset "before the start"             0.03s  
+  Γ£ô it evaluates several windows on the same day with dataset "morning window"                         0.03s  
+  Γ£ô it evaluates several windows on the same day with dataset "lunch gap"                              0.03s  
+  Γ£ô it evaluates several windows on the same day with dataset "afternoon window"                       0.03s  
+  Γ£ô it evaluates several windows on the same day with dataset "dinner gap"                             0.05s  
+  Γ£ô it evaluates several windows on the same day with dataset "evening window"                         0.03s  
+  Γ£ô it evaluates several windows on the same day with dataset "after hours"                            0.03s  
+  Γ£ô it ignores inactive schedule windows                                                               0.03s  
+  Γ£ô it ignores schedule windows belonging to another weekday                                           0.03s  
+  Γ£ô it ignores schedule windows belonging to another physician                                         0.03s  
+  Γ£ô it still opens intake as overtime when schedule evaluation fails                                   0.03s  
+  Γ£ô it keeps the mode stamped at open even after the schedule changes                                  0.03s  
+  Γ£ô it closes an open session                                                                          0.03s  
+  Γ£ô it treats closing with nothing open as a no-op                                                     0.03s  
+  Γ£ô it does not close another physician session                                                        0.03s  
+  Γ£ô it leaves consultations and presence untouched when closing intake                                 0.03s  
+  Γ£ô it bumps last_seen_at on the open session                                                          0.03s  
+  Γ£ô it does nothing when touching with no open session                                                 0.03s  
+  Γ£ô it never creates a session from a heartbeat                                                        0.03s  
+  Γ£ô it does not reopen a closed session on heartbeat                                                   0.03s  
+  Γ£ô it does not reopen an expired session on heartbeat                                                 0.03s  
+  Γ£ô it expires an open session whose heartbeat has gone quiet                                          0.03s  
+  Γ£ô it leaves a session that is still being heartbeaten open                                           0.03s  
+  Γ£ô it uses the configured stale threshold rather than a hardcoded one                                 0.03s  
+  Γ£ô it leaves closed and already expired sessions alone                                                0.03s  
+  Γ£ô it leaves consultations, schedule slots and presence untouched when expiring                       0.03s  
+  Γ£ô it reports the service available for an eligible, present physician with intake open               0.03s  
+  Γ£ô it reports the service unavailable when nobody has opened intake                                   0.03s  
+  Γ£ô it reports the service unavailable once the only session goes stale                                0.03s  
+  Γ£ô it reports the service unavailable when the physician account is not active                        0.03s  
+  Γ£ô it reports the service unavailable when the session owner is no longer a physician                 0.03s  
+  Γ£ô it reports the service unavailable when the physician is offline                                   0.03s  
+  Γ£ô it reports the service unavailable when physician presence is stale                                0.03s  
+  Γ£ô it reports the service unavailable when the pending queue reaches the limit                        0.04s  
+  Γ£ô it reports the service available again once the queue drops below the limit                        0.03s  
+  Γ£ô it counts only pending requests toward the queue limit                                             0.03s  
+  Γ£ô it needs only one eligible physician even when others are offline                                  0.03s  
+  Γ£ô it reports the service unavailable when every physician session has been closed                    0.03s  
+  Γ£ô it returns the current open session for a physician and null otherwise                             0.03s  
+
+   PASS  Tests\Feature\PhysicianConsultationInboxTableOverflowTest
+  Γ£ô it pins the Actions column to the right edge and trims column padding on the desktop table         0.07s  
+
+   PASS  Tests\Feature\PhysicianConsultationInboxTableTest
+  Γ£ô it embeds assigned consultations and the refresh endpoint URL the auto-refresh poll uses           0.06s  
+  Γ£ô it reports normal and high priority consultations via the refresh endpoint                         0.03s  
+  Γ£ô it serializes StatusBadge tokens for status, priority and severity                                 0.03s  
+  Γ£ô it renders a non-empty badge for the assigned status the physician inbox actually queries          0.04s  
+  Γ£ô it reports N/A severity rather than an empty badge when no symptom is scored                       0.04s  
+  Γ£ô it exposes attachments as routed URLs instead of raw stored paths                                  0.04s  
+  Γ£ô it carries the can_start gate the modal uses to disable the Start button                           0.04s  
+  Γ£ô it formats the scheduled slot date for display without breaking starts_at_iso                      0.04s  
+
+   PASS  Tests\Feature\PhysicianConsultationIntakeTest
+  Γ£ô it lets a physician view their own consultation intake page                                        0.06s  
+  Γ£ô it refuses a non-physician access to the consultation intake page                                  0.03s  
+  Γ£ô it refuses one physician viewing another physician's consultation intake page                      0.03s  
+  Γ£ô it refuses a physician updating another physician's schedule                                       0.03s  
+  Γ£ô it refuses a physician deleting another physician's schedule                                       0.03s  
+  Γ£ô it refuses updating another physician's route entirely, regardless of the schedule id supplied     0.04s  
+  Γ£ô it lets a physician create a recurring schedule window                                             0.03s  
+  Γ£ô it assigns a new schedule to the authenticated physician, never a submitted physician_id           0.03s  
+  Γ£ô it defaults a newly created schedule to active                                                     0.03s  
+  Γ£ô it accepts valid day and time values at every weekday boundary with (0)                            0.07s  
+  Γ£ô it accepts valid day and time values at every weekday boundary with (6)                            0.04s  
+  Γ£ô it allows creating multiple windows on the same day                                                0.04s  
+  Γ£ô it allows two different physicians to hold the same weekday and time                               0.03s  
+  Γ£ô it rejects an invalid day of week with (7)                                                         0.03s  
+  Γ£ô it rejects an invalid day of week with (-1)                                                        0.03s  
+  Γ£ô it rejects an invalid day of week with ('monday')                                                  0.03s  
+  Γ£ô it rejects an invalid time format                                                                  0.03s  
+  Γ£ô it rejects end_time not later than start_time                                                      0.04s  
+  Γ£ô it rejects a midnight-crossing window                                                              0.03s  
+  Γ£ô it rejects an exact duplicate start time on the same day cleanly                                   0.03s  
+  Γ£ô it rejects an overlapping active window                                                            0.03s  
+  Γ£ô it accepts adjacent non-overlapping windows at the exact boundary                                  0.03s  
+  Γ£ô it does not let an inactive window block a new active window from overlapping it                   0.03s  
+  Γ£ô it lets a physician update their own schedule                                                      0.03s  
+  Γ£ô it lets a physician activate and deactivate their own schedule through update                      0.04s  
+  Γ£ô it does not let updating one physician's schedule affect another physician's schedule              0.03s  
+  Γ£ô it excludes the record being updated from its own overlap check                                    0.03s  
+  Γ£ô it still enforces overlap against other windows during an update                                   0.03s  
+  Γ£ô it deactivates a schedule without deleting it                                                      0.03s  
+  Γ£ô it reports is_active accurately for the front end to render active vs inactive                     0.06s  
+  Γ£ô it lets a physician delete their own schedule window                                               0.03s  
+  Γ£ô it no longer lists a deleted schedule in the serialized response                                   0.03s  
+  Γ£ô it creating a schedule window does not open an availability session                                0.03s  
+  Γ£ô it deactivating a schedule does not close an existing availability session                         0.03s  
+  Γ£ô it deleting a schedule does not touch or expire an existing availability session                   0.03s  
+  Γ£ô it changing a schedule's time never rewrites an already-open session's mode                        0.03s  
+  Γ£ô it schedule CRUD never modifies consultations, requests, slots or user presence                    0.04s  
+
+   PASS  Tests\Feature\PhysicianInboxOriginalPhysicianNullSafetyTest
+  Γ£ô it never accesses original_physician_name without optional chaining                                0.06s  
+
+   PASS  Tests\Feature\PhysicianIntakeControlsTest
+  Γ£ô it lets a physician open consultation intake                                                       0.04s  
+  Γ£ô it creates exactly one open availability session when intake is opened                             0.03s  
+  Γ£ô it does not create a duplicate session when intake is opened repeatedly                            0.04s  
+  Γ£ô it opens intake as scheduled inside a recurring schedule window                                    0.03s  
+  Γ£ô it opens intake as overtime outside a recurring schedule window                                    0.03s  
+  Γ£ô it refuses one physician opening another physician's intake                                        0.03s  
+  Γ£ô it refuses a non-physician opening physician intake with ('nurse')                                 0.03s  
+  Γ£ô it refuses a non-physician opening physician intake with ('admin')                                 0.03s  
+  Γ£ô it refuses a non-physician opening physician intake with ('patient')                               0.03s  
+  Γ£ô it lets a physician close their own intake                                                         0.03s  
+  Γ£ô it treats closing with no open session as harmless                                                 0.03s  
+  Γ£ô it refuses one physician closing another physician's intake                                        0.03s  
+  Γ£ô it does not let a physician close another physician's session from their own endpoint              0.04s  
+  Γ£ô it closing intake leaves consultations, slots and presence untouched                               0.03s  
+  Γ£ô it bumps last_seen_at on an open session                                                           0.03s  
+  Γ£ô it never creates a session from a heartbeat                                                        0.03s  
+  Γ£ô it does not reopen a closed session on heartbeat                                                   0.03s  
+  Γ£ô it does not reopen an expired session on heartbeat                                                 0.03s  
+  Γ£ô it cannot heartbeat another physician's session                                                    0.03s  
+  Γ£ô it refuses a non-physician heartbeat and creates no intake state with ('nurse')                    0.03s  
+  Γ£ô it refuses a non-physician heartbeat and creates no intake state with ('admin')                    0.03s  
+  Γ£ô it refuses a non-physician heartbeat and creates no intake state with ('patient')                  0.03s  
+  Γ£ô it renders a closed state when the physician has never opened intake                               0.06s  
+  Γ£ô it renders an open state with its stored scheduled mode                                            0.05s  
+  Γ£ô it renders an open session's stored overtime mode                                                  0.05s  
+  Γ£ô it never recomputes an open session's mode after the recurring schedule changes                    0.05s  
+  Γ£ô it does not treat an expired session as currently open                                             0.05s  
+  Γ£ô it does not treat a closed session as currently open                                               0.05s  
+  Γ£ô it closes an open intake session when the physician logs out                                       0.03s  
+  Γ£ô it creates no intake session when a physician without one logs out                                 0.03s  
+  Γ£ô it leaves logout unchanged for non-physicians with ('nurse')                                       0.03s  
+  Γ£ô it leaves logout unchanged for non-physicians with ('admin')                                       0.03s  
+  Γ£ô it leaves logout unchanged for non-physicians with ('patient')                                     0.04s  
+  Γ£ô it leaves an active consultation active when the physician logs out                                0.03s  
+  Γ£ô it intake controls never touch consultations, slots, schedules, video or follow-ups                0.04s  
+  Γ£ô it opening intake creates no consultation request                                                  0.03s  
+  Γ£ô it flags the schedule warning true when online and within a recurring schedule window              0.06s  
+  Γ£ô it flags the schedule warning false outside the recurring schedule window                          0.06s  
+  Γ£ô it flags the schedule warning false when the physician is offline                                  0.06s  
+  Γ£ô it flags the schedule warning false with no recurring schedule at all                              0.06s  
+
+   PASS  Tests\Feature\PhysicianIntakeExpiryTest
+  Γ£ô it succeeds when there is nothing stale to expire                                                  0.07s  
+  Γ£ô it expires a single stale open session                                                             0.03s  
+  Γ£ô it expires every stale session in one run                                                          0.03s  
+  Γ£ô it leaves a session that is still being heartbeaten open                                           0.03s  
+  Γ£ô it leaves a closed session untouched                                                               0.03s  
+  Γ£ô it leaves an already expired session untouched and is safe to run repeatedly                       0.03s  
+  Γ£ô it honours the configured stale threshold rather than a hardcoded one                              0.03s  
+  Γ£ô it expires only intake sessions, never consultations or slots                                      0.03s  
+  Γ£ô it registers the expiry command on the scheduler every minute                                      0.04s  
+  Γ£ô it keeps intake alive while the physician works on another authenticated page                      0.03s  
+  Γ£ô it lets intake expire once the physician stops using the application                               0.03s  
+  Γ£ô it renders the shared heartbeat flag as open for a physician with intake open                      0.05s  
+  Γ£ô it renders the shared heartbeat flag as closed when the physician has no open session with ('noneΓÇª 0.06s  
+  Γ£ô it renders the shared heartbeat flag as closed when the physician has no open session with ('closΓÇª 0.05s  
+  Γ£ô it renders the shared heartbeat flag as closed when the physician has no open session with ('expiΓÇª 0.05s  
+  Γ£ô it gives non-physicians no intake heartbeat url                                                    0.05s  
+  Γ£ô it does not reopen a closed or expired session through the heartbeat with ('closed')               0.03s  
+  Γ£ô it does not reopen a closed or expired session through the heartbeat with ('expired')              0.03s  
+  Γ£ô it never touches another physician's session through the heartbeat                                 0.03s  
+  Γ£ô it refuses an unauthenticated intake heartbeat                                                     0.03s  
+  Γ£ô it refuses a non-physician intake heartbeat with ('nurse')                                         0.03s  
+  Γ£ô it refuses a non-physician intake heartbeat with ('admin')                                         0.03s  
+  Γ£ô it refuses a non-physician intake heartbeat with ('patient')                                       0.03s  
+  Γ£ô it requires an explicit reopen after expiry and leaves the expired row intact                      0.05s  
+
+   PASS  Tests\Feature\PhysicianIntakeFoundationTest
+  Γ£ô it creates the physician_schedules table with the expected columns                                 0.05s  
+  Γ£ô it creates the physician_availability_sessions table with the expected columns                     0.02s  
+  Γ£ô it defaults a schedule window to active                                                            0.02s  
+  Γ£ô it allows several schedule windows on the same day for one physician                               0.03s  
+  Γ£ô it rejects two schedule windows starting at the same time on the same day                          0.02s  
+  Γ£ô it lets two physicians hold the same weekday and start time                                        0.03s  
+  Γ£ô it stores every availability session status value                                                  0.03s  
+  Γ£ô it stores both availability session mode values                                                    0.03s  
+  Γ£ô it defaults a new availability session to open with a null ended_at                                0.03s  
+  Γ£ô it casts the availability session timestamps to dates                                              0.02s  
+  Γ£ô it resolves both models back to the physician through users.user_id                                0.03s  
+  Γ£ô it removes schedules and availability sessions along with the physician                            0.03s  
+  Γ£ô it refuses a schedule or session for a physician who does not exist                                0.03s  
+  Γ£ô it exposes the intake configuration with its documented defaults                                   0.02s  
+  Γ£ô it exposes only the intake configuration keys                                                      0.02s  
+  Γ£ô it reads the intake configuration through config so it can be overridden                           0.02s  
+
+   PASS  Tests\Feature\PhysicianIntakePlannedEndTest
+  Γ£ô it adds nullable planned-end columns to physician_availability_sessions                            0.05s  
+  Γ£ô it reads the grace period and overtime cap through config so they can be overridden                0.03s  
+  Γ£ô it plans a scheduled session to end at the end of its window                                       0.03s  
+  Γ£ô it treats back-to-back windows as one block when planning the end                                  0.03s  
+  Γ£ô it plans an overtime session to end after the overtime cap                                         0.03s  
+  Γ£ô it uses the window end even when it is sooner than the overtime cap                                0.04s  
+  Γ£ô it never changes an open session's planned end when the schedule is edited                         0.03s  
+  Γ£ô it never auto-closes or warns a session from before planned ends existed                           0.04s  
+  Γ£ô it sends exactly one end warning, and none before the planned end with dataset "scheduled"         0.04s  
+  Γ£ô it sends exactly one end warning, and none before the planned end with dataset "overtime"          0.04s  
+  Γ£ô it words the warning for each mode, in the heartbeat and the notification alike                    0.04s  
+  Γ£ô it keeps the session alive through the heartbeat without moving its planned end                    0.03s  
+  Γ£ô it shows the planned end on the intake card while open with dataset "scheduled"                    0.06s  
+  Γ£ô it shows the planned end on the intake card while open with dataset "overtime"                     0.05s  
+  Γ£ô it renders the planned-end banner on every authenticated physician page                            0.05s  
+  Γ£ô it renders no planned-end banner for non-physicians                                                0.05s  
+  Γ£ô it treats Continue before the planned end as a no-op                                               0.03s  
+  Γ£ô it continues as a fresh overtime session once the planned end has passed with dataset "scheduled"  0.04s  
+  Γ£ô it continues as a fresh overtime session once the planned end has passed with dataset "overtime"   0.03s  
+  Γ£ô it is idempotent under a double submit                                                             0.04s  
+  Γ£ô it refuses Continue with 422 when nothing is open                                                  0.03s  
+  Γ£ô it refuses Continue once the grace period has passed                                               0.03s  
+  Γ£ô it refuses one physician continuing another physician's intake                                     0.03s  
+  Γ£ô it refuses a non-physician continuing physician intake with ('patient')                            0.03s  
+  Γ£ô it refuses a non-physician continuing physician intake with ('nurse')                              0.04s  
+  Γ£ô it refuses a non-physician continuing physician intake with ('admin')                              0.03s  
+  Γ£ô it refuses an unauthenticated Continue                                                             0.03s  
+  Γ£ô it requires a CSRF token for Continue                                                              0.05s  
+  Γ£ô it closes a session automatically at planned end plus grace, not a minute before with dataset "scΓÇª 0.04s  
+  Γ£ô it closes a session automatically at planned end plus grace, not a minute before with dataset "ovΓÇª 0.03s  
+  Γ£ô it stops counting a session past planned end plus grace even if the job never runs                 0.04s  
+  Γ£ô it auto-closes only intake sessions, never consultations, slots or presence                        0.04s  
+  Γ£ô it sends exactly one auto-closed notification per session                                          0.04s  
+  Γ£ô it still sends the auto-closed notification when no warning was ever sent                          0.03s  
+  Γ£ô it reports the auto-close through the heartbeat so the banner can show it with dataset "scheduledΓÇª 0.04s  
+  Γ£ô it reports the auto-close through the heartbeat so the banner can show it with dataset "overtime"  0.04s  
+  Γ£ô it explains an auto-close on the intake card, distinct from an expired session                     0.07s  
+  Γ£ô it opens a fresh session when intake is reopened after an auto-close                               0.03s  
+
+   PASS  Tests\Feature\PhysicianScheduleSlotPastTimeTest
+  Γ£ô it excludes already-elapsed slots from the generated preview for today, but keeps the rest         0.06s  
+  Γ£ô it does not skip any slot by past time when generating for a future date                           0.03s  
+  Γ£ô it rejects an already-elapsed slot at save time instead of inserting it                            0.03s  
+  Γ£ô it still saves a slot later the same day while skipping an elapsed one in the same request         0.03s  
+  Γ£ô it still saves a future-dated slot normally, unaffected by the past-time check                     0.03s  
+
+   PASS  Tests\Feature\PhysicianStartMissedSlotTest
+  Γ£ô it still blocks starting while the slot is booked but outside its time window                      0.04s  
+
+   PASS  Tests\Feature\PhysicianTakeoverTest
+  Γ£ô it lets the assigned physician start their own scheduled consultation normally                     0.04s  
+  Γ£ô it refuses a takeover one second before the grace period elapses                                   0.03s  
+  Γ£ô it allows a takeover at exactly the scheduled time plus the grace period                           0.04s  
+  Γ£ô it moves the assignment on both tables and records the takeover metadata                           0.04s  
+  Γ£ô it notifies the patient that the consultation was reassigned                                       0.04s  
+  Γ£ô it stops the original physician starting the consultation after it is taken over                   0.04s  
+  Γ£ô it lets the claiming physician start through the normal start flow                                 0.04s  
+  Γ£ô it lets the claiming physician start even after the original slot window has ended                 0.04s  
+  Γ£ô it forbids a nurse from claiming a consultation                                                    0.04s  
+  Γ£ô it forbids a patient from claiming a consultation                                                  0.03s  
+  Γ£ô it forbids a physician acting under another physician route id                                     0.03s  
+  Γ£ô it cannot claim an already active consultation                                                     0.03s  
+  Γ£ô it cannot claim a completed consultation                                                           0.04s  
+  Γ£ô it cannot claim a cancelled consultation                                                           0.03s  
+  Γ£ô it cannot claim a consultation a second time                                                       0.04s  
+  Γ£ô it refuses a physician claiming a consultation already assigned to themselves                      0.03s  
+  Γ£ô it allows exactly one physician to win two concurrent claim attempts                               0.04s  
+  Γ£ô it moves video consultation authorization to the claiming physician                                0.04s  
+  Γ£ô it exposes takeover availability in the physician inbox only after the grace period                0.04s  
+
+   PASS  Tests\Feature\PrivacyPolicyPageTest
+  Γ£ô it describes the system as it is now on the privacy policy page                                    0.04s  
+  Γ£ô it names the third-party providers the code uses                                                   0.03s  
+  Γ£ô it shows the registration notice as an acknowledgement, not a consent                              0.05s  
+
+   PASS  Tests\Feature\ProfileTest
+  Γ£ô profile page is displayed                                                                          0.06s  
+  Γ£ô profile information can be updated                                                                 0.03s  
+  Γ£ô email verification status is unchanged when the email address is unchanged                         0.03s  
+  Γ£ô account deletion route no longer exists                                                            1.63s  
+  Γ£ô profile names are capped at 100 characters, like registration                                      0.03s  
+
+   PASS  Tests\Feature\SuspendedAccountSessionTest
+  Γ£ô it lets an active user continue normally with ('patient')                                          0.06s  
+  Γ£ô it lets an active user continue normally with ('nurse')                                            0.05s  
+  Γ£ô it lets an active user continue normally with ('physician')                                        0.06s  
+  Γ£ô it lets an active user continue normally with ('admin')                                            0.05s  
+  Γ£ô it ends the session of a user suspended mid-session, for every role with ('patient')               0.06s  
+  Γ£ô it ends the session of a user suspended mid-session, for every role with ('nurse')                 0.05s  
+  Γ£ô it ends the session of a user suspended mid-session, for every role with ('physician')             0.06s  
+  Γ£ô it ends the session of a user suspended mid-session, for every role with ('admin')                 0.05s  
+  Γ£ô it also ends the session of an account set back to inactive                                        0.03s  
+  Γ£ô it answers a polled JSON endpoint with 401 rather than an HTML redirect                            0.03s  
+  Γ£ô it explains why the session ended instead of failing silently                                      0.03s  
+  Γ£ô it does not interfere with guest routes                                                            0.06s  
+  Γ£ô it does not redirect-loop on the login page after being kicked out                                 0.04s  
+  Γ£ô it does not refresh presence for a suspended user                                                  0.03s  
+  Γ£ô it still refuses a suspended account at the login form itself                                      0.03s  
+
+   PASS  Tests\Feature\TelemedApiTokenCommandTest
+  Γ£ô it issues a token to an active admin, printing it once                                             0.04s  
+  Γ£ô it refuses non-admins, inactive admins and unknown users with dataset "physician"                  0.03s  
+  Γ£ô it refuses non-admins, inactive admins and unknown users with dataset "patient"                    0.03s  
+  Γ£ô it refuses non-admins, inactive admins and unknown users with dataset "suspended admin"            0.03s  
+  Γ£ô it refuses non-admins, inactive admins and unknown users with dataset "unknown email"              0.03s  
+  Γ£ô it refuses missing, wildcard and unknown abilities with ([])                                       0.03s  
+  Γ£ô it refuses missing, wildcard and unknown abilities with (['*'])                                    0.04s  
+  Γ£ô it refuses missing, wildcard and unknown abilities with (['encounters:delete'])                    0.03s  
+  Γ£ô it refuses missing, wildcard and unknown abilities with (['encounters:read', 'users:write'])       0.03s  
+  Γ£ô it honours --days within 1 to 365 only with ('7', true)                                            0.03s  
+  Γ£ô it honours --days within 1 to 365 only with ('365', true)                                          0.03s  
+  Γ£ô it honours --days within 1 to 365 only with ('0', false)                                           0.03s  
+  Γ£ô it honours --days within 1 to 365 only with ('366', false)                                         0.03s  
+  Γ£ô it honours --days within 1 to 365 only with ('abc', false)                                         0.03s  
+  Γ£ô it lists tokens with expiry but never the token                                                    0.03s  
+  Γ£ô it revokes a token by id, after which it gets 401                                                  0.03s  
+
+   PASS  Tests\Feature\UnreadCountScopeTest
+  Γ£ô it gives the patient the unread count for their own consultation                                   0.05s  
+  Γ£ô it gives the assigned physician the unread count for their own consultation                        0.03s  
+  Γ£ô it gives a patient nothing for a consultation that is not theirs                                   0.04s  
+  Γ£ô it gives a physician nothing for a consultation assigned to someone else                           0.03s  
+  Γ£ô it gives a nurse no unrelated consultation counts                                                  0.03s  
+  Γ£ô it gives an admin no unrelated consultation counts                                                 0.03s  
+  Γ£ô it refuses a guest                                                                                 0.03s  
+  ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ  
+   FAILED  Tests\Feature\AdminUserSeederTest > it is a no-op when ADMIN_EMAIL is missing                      
+  Failed asserting that 1 is identical to 0.
+
+  at tests\Feature\AdminUserSeederTest.php:123
+    119Γûò     setAdminEnv(null, 'a-strong-password');
+    120Γûò 
+    121Γûò     (new AdminUserSeeder)->run();
+    122Γûò 
+  Γ₧£ 123Γûò     expect(User::count())->toBe(0);
+    124Γûò });
+    125Γûò 
+    126Γûò it('is a no-op when ADMIN_EMAIL is not a valid email address', function () {
+    127Γûò     setAdminEnv('not-an-email', 'a-strong-password');
+
+  1   tests\Feature\AdminUserSeederTest.php:123
+
+  ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ  
+   FAILED  Tests\Feature\AdminUserSeederTest > it is a no-op when ADMIN_PASSWORD is missing                   
+  Failed asserting that 1 is identical to 0.
+
+  at tests\Feature\AdminUserSeederTest.php:139
+    135Γûò     setAdminEnv('admin@clsu.edu.ph', null);
+    136Γûò 
+    137Γûò     (new AdminUserSeeder)->run();
+    138Γûò 
+  Γ₧£ 139Γûò     expect(User::count())->toBe(0);
+    140Γûò });
+    141Γûò
+
+  1   tests\Feature\AdminUserSeederTest.php:139
+
+
+  Tests:    2 failed, 2 skipped, 1602 passed (6014 assertions)
+  Duration: 125.70s
+

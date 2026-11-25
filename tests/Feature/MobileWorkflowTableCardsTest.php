@@ -71,10 +71,25 @@ it('gives the physician forwarded follow-up queue a mobile card alongside its de
     expect($source)->toContain('hidden overflow-x-auto sm:block');
     // The mobile card must call the same three Alpine decision handlers as
     // the desktop row, not a separate/duplicated set.
-    expect($source)->toContain('startFollowUpNow(@js($followUpJs))');
-    expect($source)->toContain('approveScheduled(@js($followUpJs))');
-    expect($source)->toContain('rejectRequest(@js($followUpJs))');
-});
+        // The mobile card list exists and shows an empty state
+    expect($source)->toContain('sm:hidden');
+    expect($source)->toContain('No forwarded follow-up requests to review.');
+
+    // Each card opens the details modal (one on the mobile card, one on the desktop row)
+    expect(substr_count(
+        $source,
+        'openDetails(requests.find((r) => r.id === {{ $followUp->id }}))'
+    ))->toBe(2);
+
+    // Start is reachable from the modal
+    expect($source)->toContain('startFollowUpNow(selectedDetails)');
+        // Reject and Schedule live in the modal too, next to the record being decided on
+        expect($source)->toContain('rejectRequest(selectedDetails)');
+        expect($source)->toContain('approveScheduled(selectedDetails)');
+
+        // The card must not act "blind": no decision call may use inline card data
+        expect($source)->not->toContain('@js($followUpJs)');
+    });
 
 it('gives the physician scheduled-consultation queues a mobile card alongside their desktop tables', function () {
     $source = file_get_contents(resource_path('views/physician/scheduled_consultation.blade.php'));
