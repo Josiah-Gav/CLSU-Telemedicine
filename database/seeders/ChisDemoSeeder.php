@@ -62,7 +62,7 @@ class ChisDemoSeeder extends Seeder
                 'online_reason' => 'Demo consultation for the CHIS presentation.',
                 'additional_information' => 'Created by ChisDemoSeeder.',
                 'request_status' => 'active',
-                'priority_level' => 'Normal',
+                'priority_level' => 'Non-priority',
             ]);
 
             return ConsultationSession::create([

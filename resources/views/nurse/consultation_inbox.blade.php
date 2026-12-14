@@ -154,8 +154,8 @@
                 },
                 priorityBadgeClass(priority) {
                     const classes = {
-                        High: 'text-red-700 bg-red-100',
-                        Normal: 'text-yellow-700 bg-yellow-100',
+                        Priority: 'text-red-700 bg-red-100',
+                        'Non-priority': 'text-slate-700 bg-slate-100',
                     };
 
                     return classes[priority] || 'text-gray-700 bg-gray-100';
@@ -228,16 +228,16 @@
                         icon: 'warning',
                         input: 'select',
                         // A blank first option, not an `inputValue` default —
-                        // the dialog used to open with 'Normal' pre-selected,
+                        // the dialog used to open with a priority pre-selected,
                         // so a nurse who just clicked through without ever
                         // touching the dropdown silently triaged the request
-                        // as Normal priority. inputValidator below already
+                        // without a nurse explicitly selecting one. inputValidator below already
                         // requires a truthy value; it only ever fires now
                         // that a real "nothing chosen" option exists.
                         inputOptions: {
                             '': 'Choose priority level...',
-                            High: 'High',
-                            Normal: 'Normal'
+                            Priority: 'Priority',
+                            'Non-priority': 'Non-priority'
                         },
                         inputValue: '',
                         showCancelButton: true,
@@ -876,7 +876,7 @@
                 return;
             }
 
-            if (!priorityLevel || !['High', 'Normal'].includes(priorityLevel)) {
+            if (!priorityLevel || !['Priority', 'Non-priority'].includes(priorityLevel)) {
                 Swal.fire('Error', 'Please select a valid priority level before approving.', 'error');
                 return;
             }

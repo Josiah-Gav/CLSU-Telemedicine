@@ -457,7 +457,7 @@ class ConsultationController extends Controller
         $this->authorizeNurse();
 
         $validated = $request->validate([
-            'priority_level' => 'required|in:High,Normal',
+            'priority_level' => 'required|in:Priority,Non-priority',
         ]);
 
         try {
@@ -486,13 +486,13 @@ class ConsultationController extends Controller
         );
 
         // Notify all physicians that a new consultation is ready for assignment.
-        $isHighPriority = strtolower((string) $validated['priority_level']) === 'high';
+        $isPriority = $validated['priority_level'] === 'Priority';
         NotificationService::sendToRole(
             'physician',
-            $isHighPriority ? NotificationType::HIGH_PRIORITY_CONSULTATION : NotificationType::CONSULTATION_ASSIGNED,
-            $isHighPriority ? 'High-Priority Consultation' : 'New Consultation Available',
-            $isHighPriority
-                ? 'A high-priority consultation has been approved and is waiting for a physician.'
+            $isPriority ? NotificationType::HIGH_PRIORITY_CONSULTATION : NotificationType::CONSULTATION_ASSIGNED,
+            $isPriority ? 'Priority Consultation' : 'New Consultation Available',
+            $isPriority
+                ? 'A priority consultation has been approved and is waiting for a physician.'
                 : 'A new consultation has been approved and is waiting for a physician.',
             [
                 'consultation_id' => $consultation->request_id,

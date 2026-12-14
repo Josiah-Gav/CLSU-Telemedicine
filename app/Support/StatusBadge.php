@@ -54,8 +54,8 @@ final class StatusBadge
     ];
 
     private const PRIORITY_MAP = [
-        'High' => ['label' => 'High Priority', 'classes' => 'bg-red-100 text-red-800', 'icon' => 'arrow-up-circle'],
-        'Normal' => ['label' => 'Normal Priority', 'classes' => 'bg-slate-100 text-slate-600', 'icon' => null],
+        'Priority' => ['label' => 'Priority', 'classes' => 'bg-red-100 text-red-800', 'icon' => 'arrow-up-circle'],
+        'Non-priority' => ['label' => 'Non-priority', 'classes' => 'bg-slate-100 text-slate-600', 'icon' => null],
     ];
 
     /**
