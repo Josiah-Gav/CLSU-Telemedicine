@@ -45,7 +45,7 @@ class Consultation extends Model
     /** The four request_status values still moving through the workflow. */
     public const IN_FLIGHT_STATUSES = ['pending', 'reviewed', 'scheduled', 'active'];
 
-    public const PRIORITY_LEVELS = ['High', 'Normal'];
+    public const PRIORITY_LEVELS = ['Priority', 'Non-priority'];
 
     // 3. Map your custom timestamp column names from the schema
     const CREATED_AT = 'submitted_at';
@@ -247,6 +247,6 @@ class Consultation extends Model
 
     public function scopeHighPriority(Builder $query): Builder
     {
-        return $query->where('priority_level', 'High');
+        return $query->where('priority_level', 'Priority');
     }
 }

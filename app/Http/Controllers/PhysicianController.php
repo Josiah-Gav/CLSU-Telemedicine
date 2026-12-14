@@ -367,10 +367,10 @@ class PhysicianController extends Controller
 
         return [
             'normalPriorityConsultations' => $assignedConsultations
-                ->where('priority_level', 'Normal')
+                ->where('priority_level', 'Non-priority')
                 ->values(),
             'highPriorityConsultations' => $assignedConsultations
-                ->where('priority_level', 'High')
+                ->where('priority_level', 'Priority')
                 ->values(),
         ];
     }

@@ -57,7 +57,7 @@ const STATUS_COLORS = {
     cancelled: '#cbd5e1',
 };
 
-const PRIORITY_COLORS = { High: '#dc2626', Normal: '#94a3b8' };
+const PRIORITY_COLORS = { Priority: '#dc2626', 'Non-priority': '#94a3b8' };
 const TYPE_COLORS = { Initial: BRAND_GREEN, 'Follow-up': BRAND_TEAL };
 
 // A validated categorical palette (dataviz skill's references/palette.md) for

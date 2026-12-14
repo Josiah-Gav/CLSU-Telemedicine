@@ -194,10 +194,10 @@
                         title="Priority mix"
                         :labels="$priorityChart['labels']"
                         :datasets="$priorityChart['datasets']"
-                        summary="Proportion of all requests that are High versus Normal priority"
+                        summary="Proportion of all requests that are Priority versus Non-priority"
                         empty-message="No requests in this period."
                         height="h-32"
-                        footnote="Unclaimed pending requests carry the default Normal priority and have not yet been triaged by a nurse."
+                        footnote="Unclaimed pending requests have no priority set until a nurse triages them."
                     />
 
                     @php

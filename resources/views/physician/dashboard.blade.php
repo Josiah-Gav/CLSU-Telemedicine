@@ -200,7 +200,7 @@
                             title="Priority mix"
                             :labels="$priorityChart['labels']"
                             :datasets="$priorityChart['datasets']"
-                            summary="Proportion of my consultations that are High versus Normal priority"
+                            summary="Proportion of my consultations that are Priority versus Non-priority"
                             empty-message="No consultations in this period."
                             height="h-32"
                         />

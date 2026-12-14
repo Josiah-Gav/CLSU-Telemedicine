@@ -18,21 +18,21 @@
 
         function physicianConsultationInbox(consultations) {
             return {
-                activeTab: 'normal',
+                activeTab: 'non-priority',
                 showModal: false,
                 selectedConsultation: null,
                 previewFile: null,
                 consultations: consultations,
                 get normalPriorityConsultations() {
-                    return this.consultations.filter((consultation) => consultation.priority_level === 'Normal');
+                    return this.consultations.filter((consultation) => consultation.priority_level === 'Non-priority');
                 },
                 get highPriorityConsultations() {
-                    return this.consultations.filter((consultation) => consultation.priority_level === 'High');
+                    return this.consultations.filter((consultation) => consultation.priority_level === 'Priority');
                 },
                 // Both tabs render an identical table, so one table binds to
                 // whichever list is active rather than duplicating the markup.
                 get visibleConsultations() {
-                    return this.activeTab === 'high'
+                    return this.activeTab === 'priority'
                         ? this.highPriorityConsultations
                         : this.normalPriorityConsultations;
                 },
@@ -381,19 +381,19 @@
                     <div class="mb-6 flex flex-wrap items-center gap-2 rounded-xl border border-gray-200 bg-gray-50 p-2">
                         <button
                             type="button"
-                            @click="activeTab = 'normal'"
-                            :class="activeTab === 'normal' ? 'bg-brand-green text-white shadow-sm' : 'bg-white text-gray-700 hover:bg-gray-100'"
+                            @click="activeTab = 'non-priority'"
+                            :class="activeTab === 'non-priority' ? 'bg-brand-green text-white shadow-sm' : 'bg-white text-gray-700 hover:bg-gray-100'"
                             class="inline-flex items-center rounded-lg px-4 py-2 text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-brand-green focus:ring-offset-2"
                         >
-                            {{ __('Normal Priority') }} (<span x-text="normalPriorityConsultations.length"></span>)
+                            {{ __('Non-priority') }} (<span x-text="normalPriorityConsultations.length"></span>)
                         </button>
                         <button
                             type="button"
-                            @click="activeTab = 'high'"
-                            :class="activeTab === 'high' ? 'bg-red-600 text-white shadow-sm' : 'bg-white text-gray-700 hover:bg-gray-100'"
+                            @click="activeTab = 'priority'"
+                            :class="activeTab === 'priority' ? 'bg-red-600 text-white shadow-sm' : 'bg-white text-gray-700 hover:bg-gray-100'"
                             class="inline-flex items-center rounded-lg px-4 py-2 text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
                         >
-                            {{ __('High Priority') }} (<span x-text="highPriorityConsultations.length"></span>)
+                            {{ __('Priority') }} (<span x-text="highPriorityConsultations.length"></span>)
                         </button>
                     </div>
 
@@ -401,9 +401,9 @@
                          because the surrounding table is Alpine-rendered. --}}
                     <div x-show="visibleConsultations.length === 0" x-cloak class="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center">
                         <p class="text-sm font-medium text-slate-500"
-                           x-text="activeTab === 'high'
-                                ? '{{ __('No assigned consultations with high priority.') }}'
-                                : '{{ __('No assigned consultations with normal priority.') }}'"></p>
+                           x-text="activeTab === 'priority'
+                                ? '{{ __('No assigned priority consultations.') }}'
+                                : '{{ __('No assigned non-priority consultations.') }}'"></p>
                     </div>
 
                     {{-- Below sm the seven-column table can only be read by scrolling

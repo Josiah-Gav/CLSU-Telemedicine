@@ -55,7 +55,7 @@
                     return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
                 },
                 priorityBadgeClass(priority) {
-                    return priority === 'High'
+                    return priority === 'Priority'
                         ? 'text-red-700 bg-red-100'
                         : 'text-brand-green-deep bg-brand-green-soft';
                 },
@@ -480,7 +480,7 @@
                                     </div>
 
                                     <div class="mt-3 flex flex-wrap items-center gap-1.5">
-                                        <span class="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold" :class="priorityBadgeClass(consultation.priority_level)" x-text="consultation.priority_level ?? 'Normal'"></span>
+                                        <span class="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold" :class="priorityBadgeClass(consultation.priority_level)" x-text="consultation.priority_level ?? 'Non-priority'"></span>
                                         <span class="text-xs text-gray-500" x-text="formatScheduledDate(consultation.scheduled_date) + ' · ' + (consultation.scheduled_time_label ?? '—')"></span>
                                     </div>
 
@@ -522,7 +522,7 @@
                                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900" x-text="formatScheduledDate(consultation.scheduled_date)"></td>
                                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900" x-text="consultation.scheduled_time_label ?? '—'"></td>
                                             <td class="px-6 py-4 whitespace-nowrap text-sm">
-                                                <span class="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold" :class="priorityBadgeClass(consultation.priority_level)" x-text="consultation.priority_level ?? 'Normal'"></span>
+                                                <span class="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold" :class="priorityBadgeClass(consultation.priority_level)" x-text="consultation.priority_level ?? 'Non-priority'"></span>
                                             </td>
                                             <td class="px-6 py-4 whitespace-nowrap text-sm">
                                                 <span class="inline-flex items-center rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-700">{{ __('Scheduled') }}</span>
@@ -578,7 +578,7 @@
                                     </div>
 
                                     <div class="mt-3 flex flex-wrap items-center gap-1.5">
-                                        <span class="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold" :class="priorityBadgeClass(consultation.priority_level)" x-text="consultation.priority_level ?? 'Normal'"></span>
+                                        <span class="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold" :class="priorityBadgeClass(consultation.priority_level)" x-text="consultation.priority_level ?? 'Non-priority'"></span>
                                         <span class="text-xs text-gray-500" x-text="formatScheduledDate(consultation.scheduled_date) + ' · ' + (consultation.scheduled_time_label ?? '—')"></span>
                                     </div>
 
@@ -620,7 +620,7 @@
                                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900" x-text="formatScheduledDate(consultation.scheduled_date)"></td>
                                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900" x-text="consultation.scheduled_time_label ?? '—'"></td>
                                             <td class="px-6 py-4 whitespace-nowrap text-sm">
-                                                <span class="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold" :class="priorityBadgeClass(consultation.priority_level)" x-text="consultation.priority_level ?? 'Normal'"></span>
+                                                <span class="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold" :class="priorityBadgeClass(consultation.priority_level)" x-text="consultation.priority_level ?? 'Non-priority'"></span>
                                             </td>
                                             <td class="px-6 py-4 whitespace-nowrap text-sm">
                                                 <span class="inline-flex items-center rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-700">{{ __('Scheduled') }}</span>

@@ -91,8 +91,8 @@
                 },
                 priorityBadgeClass(priority) {
                     const classes = {
-                        High: 'text-red-700 bg-red-100',
-                        Normal: 'text-yellow-700 bg-yellow-100',
+                        Priority: 'text-red-700 bg-red-100',
+                        'Non-priority': 'text-slate-700 bg-slate-100',
                     };
 
                     return classes[priority] || 'text-gray-700 bg-gray-100';

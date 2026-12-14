@@ -41,12 +41,12 @@
                         aria-label="{{ $analytics['operational']['unclaimed_pending'] }} unclaimed pending requests"
                     />
                     <x-dash.stat
-                        label="High-priority, unclaimed"
+                        label="Priority, unclaimed"
                         :value="$analytics['operational']['unclaimed_high_priority']"
                         :tone="$analytics['operational']['unclaimed_high_priority'] > 0 ? 'critical' : 'neutral'"
                         icon="alert"
                         :href="route('nurse.consultation_inbox', ['nurse' => $nurse->user_id])"
-                        aria-label="{{ $analytics['operational']['unclaimed_high_priority'] }} high priority unclaimed requests"
+                        aria-label="{{ $analytics['operational']['unclaimed_high_priority'] }} priority unclaimed requests"
                     />
                     <x-dash.stat
                         label="Follow-ups awaiting triage"
@@ -221,7 +221,7 @@
                             title="Priority mix"
                             :labels="$priorityChart['labels']"
                             :datasets="$priorityChart['datasets']"
-                            summary="Proportion of my caseload's requests that are High versus Normal priority"
+                            summary="Proportion of my caseload's requests that are Priority versus Non-priority"
                             empty-message="No requests in my caseload for this period."
                             height="h-32"
                         />
